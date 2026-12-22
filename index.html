@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>小玩意儿</title>
+  <meta name="color-scheme" content="light dark">
+  <title>My Apps</title>
   <link rel="icon" href="icon.png" type="image/png">
   <style>
     :root {
@@ -87,30 +88,110 @@
       position: absolute;
       top: 20px;
       left: 20px;
-      font-size: 2.5rem;
+      font-size: clamp(1.5rem, 5vw, 2.5rem);
       font-weight: 700;
       color: var(--text-color);
       margin: 0;
       z-index: 10;
     }
+    .locale {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--subtext-color);
+    }
+
+    .locale[hidden] { display: none; }
+    .locale select {
+      font: inherit;
+      color: inherit;
+      background: var(--bg-color);
+      border: 0;
+      padding-block: 10px;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
 
-  <div class="page-title">小玩意儿</div>
+  <div class="page-title" hidden>小玩意儿</div>
+  <div class="locale" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>
+    </svg>
+    <select aria-label="Language">
+      <option lang="en" value="en" data-heading="My Apps" data-label="Language">English</option>
+      <option lang="zh-Hans" value="zh-Hans" data-heading="我的 App" data-label="语言">简体中文</option>
+      <option lang="zh-Hant" value="zh-Hant" data-heading="我的 App" data-label="語言">繁體中文</option>
+      <option lang="ja" value="ja" data-heading="私のアプリ" data-label="言語">日本語</option>
+      <option lang="ko" value="ko" data-heading="내 앱" data-label="언어">한국어</option>
+      <option lang="fr" value="fr" data-heading="Mes applications" data-label="Langue">Français</option>
+      <option lang="de" value="de" data-heading="Meine Apps" data-label="Sprache">Deutsch</option>
+      <option lang="es" value="es" data-heading="Mis aplicaciones" data-label="Idioma">Español</option>
+      <option lang="pt" value="pt" data-heading="Meus aplicativos" data-label="Idioma">Português</option>
+      <option lang="it" value="it" data-heading="Le mie app" data-label="Lingua">Italiano</option>
+      <option lang="ru" value="ru" data-heading="Мои приложения" data-label="Язык">Русский</option>
+      <option lang="nl" value="nl" data-heading="Mijn apps" data-label="Taal">Nederlands</option>
+      <option lang="th" value="th" data-heading="แอปของฉัน" data-label="ภาษา">ไทย</option>
+      <option lang="vi" value="vi" data-heading="Ứng dụng của tôi" data-label="Ngôn ngữ">Tiếng Việt</option>
+    </select>
+  </div>
 
-  <h1>我的app</h1>
+  <h1 id="apps">My Apps</h1>
 
-  <nav class="app-list" aria-label="应用官网">
+  <nav class="app-list" aria-labelledby="apps">
     <a href="/sudokusss" class="app-item">
       <img src="/icon.png" alt="" class="app-icon">
       <div class="app-name">SudokuSSS</div>
     </a>
-    <a href="/pane" class="app-item">
+    <a href="/pane" id="pane" class="app-item">
       <img src="/pane/assets/icon.png" alt="" class="app-icon">
       <div class="app-name">Pane</div>
     </a>
   </nav>
 
+  <script>
+    const select = document.querySelector('.locale select');
+    const brand = document.querySelector('.page-title');
+    const storageKey = 'zzdd.home.language';
+
+    function initialLanguage() {
+      let saved;
+      try { saved = localStorage.getItem(storageKey); } catch {}
+      const supported = new Set(Array.from(select.options, option => option.value));
+      if (supported.has(saved)) return saved;
+      for (const tag of navigator.languages || [navigator.language]) {
+        const [language, region] = tag.toLowerCase().split('-');
+        if (language === 'zh') {
+          return ['hant', 'tw', 'hk', 'mo'].includes(region) ? 'zh-Hant' : 'zh-Hans';
+        }
+        if (supported.has(language)) return language;
+      }
+      return 'en';
+    }
+
+    function applyLanguage() {
+      const lang = select.value;
+      const {heading, label} = select.selectedOptions[0].dataset;
+      document.documentElement.lang = lang;
+      brand.hidden = lang !== 'zh-Hans';
+      document.title = brand.hidden ? heading : brand.textContent;
+      document.getElementById('apps').textContent = heading;
+      select.setAttribute('aria-label', label);
+      const path = lang === 'zh-Hans' ? 'zh' : lang;
+      document.getElementById('pane').href = lang === 'en' ? '/pane' : '/pane/' + path;
+    }
+
+    select.value = initialLanguage();
+    applyLanguage();
+    select.parentElement.hidden = false;
+    select.addEventListener('change', () => {
+      applyLanguage();
+      try { localStorage.setItem(storageKey, select.value); } catch {}
+    });
+  </script>
 </body>
 </html>
