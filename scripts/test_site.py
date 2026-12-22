@@ -24,13 +24,15 @@ class StaticSiteTests(unittest.TestCase):
             expected.update('sudokusss/' + p.relative_to(site).as_posix()
                             for p in (site / 'pane').rglob('*') if p.is_file()
                             and not p.name.startswith('.'))
-            for mode, flags in [('deploy', []), ('full', ['--full'])]:
+            for mode, flags in [('deploy', []), ('pages', ['--with-pages']), ('full', ['--full'])]:
                 if flags:
                     expected.update('sudokusss/' + name for name in (
-                        'privacy.html', 'terms.html', 'support.html', 'icon.png'))
+                        'privacy.html', 'terms.html', 'support.html'))
+                if mode == 'full':
+                    expected.add('sudokusss/icon.png')
                 subprocess.run(command + flags, cwd=site, check=True, capture_output=True)
                 with ZipFile(site / f'dist/zzdd-site-{mode}.zip') as archive:
-                    self.assertCountEqual(archive.namelist(), expected if flags else expected | {'__main__.py'})
+                    self.assertCountEqual(archive.namelist(), expected if mode == 'full' else expected | {'__main__.py'})
                     self.assertIsNone(archive.testzip())
             sync = subprocess.run(command + ['--sync-pane'], cwd=site, capture_output=True, text=True)
             self.assertNotEqual(sync.returncode, 0)

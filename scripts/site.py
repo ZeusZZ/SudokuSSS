@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PANE = ROOT / 'pane'
 SNIPPET = ROOT / 'nginx/pane.conf'
 UPDATE = ('index.html', 'sudokusss.html', 'CNAME', 'app-ads.txt')
-EXISTING = ('privacy.html', 'terms.html', 'support.html', 'icon.png')
+PAGES = ('privacy.html', 'terms.html', 'support.html')
 
 
 def pane_files(folder):
@@ -54,8 +54,9 @@ def sync_pane():
         SNIPPET.write_text(rules, encoding='utf-8')
 
 
-def package(full=False):
-    name = 'zzdd-site-full.zip' if full else 'zzdd-site-deploy.zip'
+def package(full=False, with_pages=False):
+    mode = 'full' if full else 'pages' if with_pages else 'deploy'
+    name = f'zzdd-site-{mode}.zip'
     output = ROOT / 'dist' / name
     with TemporaryDirectory(dir=output.parent) as temp:
         archive = Path(temp) / name
@@ -65,7 +66,10 @@ def package(full=False):
             bundle.write(ROOT / 'docs/package.md', 'README.md')
             bundle.write(ROOT / 'nginx/docstore.conf', 'nginx/docstore.conf')
             bundle.write(SNIPPET, 'nginx/pane.conf')
-            for file in UPDATE + (EXISTING if full else ()):
+            extra = PAGES if full or with_pages else ()
+            if full:
+                extra += ('icon.png',)
+            for file in UPDATE + extra:
                 bundle.write(ROOT / file, 'sudokusss/' + file)
             files = list(pane_files(PANE))
             if Path('index.html') not in files:
@@ -79,9 +83,11 @@ def package(full=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sync-pane', action='store_true', help='test and rebuild Pane from ../MirrorApp first')
-    parser.add_argument('--full', action='store_true', help='include existing SudokuSSS legal pages and icon')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--with-pages', action='store_true', help='also publish SudokuSSS privacy, terms and support')
+    mode.add_argument('--full', action='store_true', help='include existing SudokuSSS legal pages and icon')
     args = parser.parse_args()
     (ROOT / 'dist').mkdir(exist_ok=True)
     if args.sync_pane:
         sync_pane()
-    print(package(args.full))
+    print(package(args.full, args.with_pages))

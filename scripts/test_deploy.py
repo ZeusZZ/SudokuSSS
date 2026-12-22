@@ -116,6 +116,20 @@ class DeployTests(unittest.TestCase):
         self.assertEqual(self.nginx.call_args_list.count(call('-s reload')), 2)
         self.assert_original()
 
+    def test_optional_sudoku_pages_and_rollback(self):
+        deploy.deploy(self.bundle)
+        self.nginx.reset_mock()
+        subprocess.run([sys.executable, str(ROOT / 'scripts/site.py'), '--with-pages'], check=True)
+        with ZipFile(ROOT / 'dist/zzdd-site-pages.zip') as package:
+            deploy.deploy(package)
+        for page in ('privacy.html', 'terms.html', 'support.html'):
+            self.assertEqual((self.web / page).read_bytes(), (ROOT / page).read_bytes())
+        self.assertEqual((self.web / 'icon.png').read_text(), 'original icon.png')
+        deploy.rollback()
+        for page in ('privacy.html', 'terms.html', 'support.html'):
+            self.assertEqual((self.web / page).read_text(), 'original ' + page)
+        self.nginx.assert_called_once_with('-T')
+
     def test_manual_rollback(self):
         deploy.deploy(self.bundle)
         deploy.rollback(dry_run=True)

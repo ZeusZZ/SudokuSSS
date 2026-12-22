@@ -21,7 +21,7 @@ bash scripts/publish.sh "$SERVER" --sync-pane --dry-run
 bash scripts/publish.sh "$SERVER" --sync-pane
 ```
 
-只发布网站仓库中已有的内容时，省略 `--sync-pane`。只上传增量包涉及的文件。服务器会备份差异、合并更新、按需检查及重载 Nginx，并从服务器本机验收 HTTPS。验收失败会尝试恢复备份。
+只发布网站仓库中已有的内容时，省略 `--sync-pane`。如需一起更新 SudokuSSS 的隐私、条款和支持页面，加上 `--with-pages`。该选项会用仓库中的三份 HTML 覆盖线上对应文件，默认保留它们。服务器会备份差异、合并更新、按需检查及重载 Nginx，并从服务器本机验收 HTTPS。验收失败会尝试恢复备份。
 
 需要撤销最近一次成功发布时，单独执行下面的命令。
 
@@ -54,8 +54,9 @@ python3 scripts/site.py --full
 ```
 
 - 默认生成 `dist/zzdd-site-deploy.zip`，与现有增量部署流程兼容。
-- `--full` 生成 `dist/zzdd-site-full.zip`，额外包含根目录的三份 SudokuSSS 正文和图标。更新这些文件要使用完整包。
+- `--with-pages` 生成 `dist/zzdd-site-pages.zip`，包含三份说明页，可一键发布和回滚。
+- `--full` 生成 `dist/zzdd-site-full.zip`，额外包含根目录的三份 SudokuSSS 正文和图标。更新图标时使用完整包。
 
 部署时只把包内 `sudokusss/` 的内容合并到网站根目录。`nginx/` 放在网站目录之外。若规则未改，无需重载 Nginx。新旧 SudokuSSS 网址共用一份正文，旧链接的停用步骤见操作手册第 7 节。
 
-运行 `python3 scripts/test_site.py` 可以在临时目录中验证独立打包、两种 ZIP 的文件清单和 Pane 页面的 Nginx 路径。
+运行 `python3 scripts/test_site.py` 可以在临时目录中验证独立打包、三种 ZIP 的文件清单和 Pane 页面的 Nginx 路径。

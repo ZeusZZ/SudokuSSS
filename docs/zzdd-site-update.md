@@ -16,7 +16,7 @@ bash scripts/publish.sh "$SERVER" --sync-pane
 ```
 
 - `--sync-pane` 先测试并从同级 MirrorApp 构建。省略该选项使用网站仓库当前的 Pane 文件。
-- 仅替换与增量包内容不同的文件。原有 SudokuSSS 三份正文、图标、其他上传文件、`.next` 及 `/var/www/docstore` 保持原样。需要替换三份正文或图标时使用下文的手动完整包流程。
+- 仅替换与增量包内容不同的文件。原有 SudokuSSS 三份正文、图标、其他上传文件、`.next` 及 `/var/www/docstore` 保持原样。更新 SudokuSSS 三份说明页时，先执行 `bash scripts/publish.sh "$SERVER" --with-pages --dry-run`，再执行 `bash scripts/publish.sh "$SERVER" --with-pages`。此选项可与 `--sync-pane` 一起使用，会覆盖并备份内容有差异的说明页，回滚命令不变。替换图标时使用下文的手动完整包流程。
 - 自动查找 Nginx 当前加载的唯一 `docstore.conf`，识别原先提供的两个 server 块或现行模板。未知配置会停止。不会额外创建同域名站点。配置变化才执行 `nginx -t` 和重载。
 - 自动检查本机 HTTPS 的证书、页面正文、静态资源、新旧短网址、重定向、404 和 `/docstore` 更新前后的响应码。检查使用 `127.0.0.1:443` 和域名 `zzdd.site`，不经过公网 DNS 或 CDN。建议发布后再用手机访问公网网址。
 - 写入后出现错误会尝试自动恢复并校验文件。请保留输出的备份编号。自动恢复成功后不用再执行回滚，以免撤销前一次成功发布。

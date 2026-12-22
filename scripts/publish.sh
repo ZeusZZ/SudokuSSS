@@ -3,17 +3,19 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if [[ $# -lt 1 || ! $1 =~ ^[a-zA-Z0-9_][a-zA-Z0-9_.@-]*$ ]]; then
-    echo "用法: bash scripts/publish.sh 用户名@主机 [--sync-pane] [--dry-run]" >&2
+    echo "用法: bash scripts/publish.sh 用户名@主机 [--sync-pane] [--with-pages] [--dry-run]" >&2
     exit 2
 fi
 server=$1
 shift
 sync=
+pages=
 check=
 mode=
 id=
 for opt in "$@"; do
     case "$opt" in
+        --with-pages) pages=--with-pages ;;
         --sync-pane) sync=--sync-pane ;;
         --rollback) mode=--rollback ;;
         [0-9]*)
@@ -25,11 +27,12 @@ for opt in "$@"; do
 done
 
 if [[ -n $mode ]]; then
-    [[ -z $sync ]] || exit 2
+    [[ -z $sync && -z $pages ]] || exit 2
     payload=scripts/deploy.py
 else
-    python3 scripts/site.py ${sync:+"$sync"}
+    python3 scripts/site.py ${sync:+"$sync"} ${pages:+"$pages"}
     payload=dist/zzdd-site-deploy.zip
+    if [[ -n $pages ]]; then payload=dist/zzdd-site-pages.zip; fi
 fi
 digest=$(shasum -a 256 "$payload" | awk '{print $1}')
 [[ $digest =~ ^[0-9a-f]{64}$ ]]

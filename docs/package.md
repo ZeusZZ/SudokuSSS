@@ -3,13 +3,14 @@
 只将包里的 `sudokusss/` 内容合并到服务器 `/var/www/sudokusss/`。配置和说明保留在网站目录外。无需上传仓库、.git 或 .next，也无需更改独立的 /docstore 服务。
 
 - `zzdd-site-deploy.zip` 是增量包，保留服务器上的 `privacy.html`、`terms.html`、`support.html` 和 `icon.png`。
+- `zzdd-site-pages.zip` 在增量包基础上加入三份 SudokuSSS 说明页。使用此包发布时，将下方命令中的文件名替换为 `zzdd-site-pages.zip`。图标仍保持原样。
 - `zzdd-site-full.zip` 额外包含上述四个文件。首次建立网站或确实要替换它们时才上传这四个文件。
 
 如果服务器已部署过同样的 Nginx 配置，仅更新 Pane 内容时，合并上传 `sudokusss/pane/` 即可。若配置发生变化，按下方说明检查并重载。
 
 ## 增量包一键部署
 
-仅对自己构建并核对过的 `zzdd-site-deploy.zip` 执行以下操作。将整个 ZIP 上传到 SSH 登录用户的家目录。需要系统 Nginx、Python 3.6+、curl 和 root 或 sudo 权限。无需解压。第一条命令预检，第二条实际发布。
+仅对自己构建并核对过的增量包或含说明页的更新包执行以下操作。将整个 ZIP 上传到 SSH 登录用户的家目录。需要系统 Nginx、Python 3.6+、curl 和 root 或 sudo 权限。无需解压。第一条命令预检，第二条实际发布。
 
 ```bash
 sudo python3 -I "$HOME/zzdd-site-deploy.zip" --dry-run
@@ -40,7 +41,7 @@ sudo python3 -I "$HOME/zzdd-site-deploy.zip" --rollback
 | `sudokusss/index.html` | 规则生效后上传到 `/var/www/sudokusss/index.html`，主站首页将同时显示 SudokuSSS 和 Pane。保留原首页也可直接访问 /pane。 |
 | `sudokusss/sudokusss.html` | 规则生效后上传到 `/var/www/sudokusss/sudokusss.html`，页脚的三条链接直接使用新的 `/sudokusss/...` 网址。 |
 
-使用增量包时保留原有的 `privacy.html`、`terms.html`、`support.html` 和 `icon.png` 等文件。磁盘上的 HTML 文件保留扩展名。无需上传、删除或重新构建 `.next`。新配置阻止直接访问 `/.next/` 下的构建文件。独立应用的 `/docstore` 代理、端口和请求头沿用原值。
+使用默认增量包时保留原有的 `privacy.html`、`terms.html`、`support.html` 和 `icon.png` 等文件。磁盘上的 HTML 文件保留扩展名。无需上传、删除或重新构建 `.next`。新配置阻止直接访问 `/.next/` 下的构建文件。独立应用的 `/docstore` 代理、端口和请求头沿用原值。
 
 ## SudokuSSS 地址迁移
 
