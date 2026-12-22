@@ -6,31 +6,116 @@
   <meta name="color-scheme" content="light dark" />
   <title>Support - SudokuSSS</title>
   <style>
-    body {
-      margin: clamp(24px, 6vw, 64px) auto;
-      padding: 0 6%;
-      max-width: 760px;
-      font: 1rem/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      overflow-wrap: anywhere;
-      background: #f8fafc;
-      color: #222;
+    :root {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --text: #28303e;
+      --heading: #141a24;
+      --muted: #576274;
+      --link: #1254c0;
+      --line: #d5dce5;
+      background: var(--bg);
+      color: var(--text);
     }
-    h1, h2 { line-height: 1.25; }
-    a { color: #1658cc; text-underline-offset: 3px; }
     @media (prefers-color-scheme: dark) {
-      body { background: #0f1115; color: #e4e8f0; }
-      a { color: #90bbff; }
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #0f1115;
+        --text: #d5dbe5;
+        --heading: #f3f4f6;
+        --muted: #adb7c7;
+        --link: #94bfff;
+        --line: #353c49;
+      }
     }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0f1115;
+      --text: #d5dbe5;
+      --heading: #f3f4f6;
+      --muted: #adb7c7;
+      --link: #94bfff;
+      --line: #353c49;
+    }
+    body {
+      max-width: 720px;
+      margin: auto;
+      padding: 0 clamp(20px, 6vw, 56px) 48px;
+      font: 1.0625rem/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-wrap: anywhere;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    header a { font-weight: 600; color: var(--heading); text-decoration: none; }
+    select {
+      padding: 8px 10px;
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font: inherit;
+      font-size: 0.9375rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+    h1, h2 { line-height: 1.25; color: var(--heading); letter-spacing: -.025em; }
+    h1 { font-size: clamp(2rem, 5vw, 2.75rem); margin: 1em 0 .45em; }
+    h2 { font-size: 1.35rem; margin: 1.6em 0 .5em; }
+    p, ul { margin: .75em 0; }
+    ul { padding-left: 1.25em; }
+    a { color: var(--link); text-underline-offset: 3px; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+    footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
   </style>
 </head>
 <body>
+  <header>
+    <a href="/sudokusss">← SudokuSSS</a>
+    <select id="appearance" aria-label="Appearance" hidden>
+      <option value="system">System</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </header>
+  <script>
+    const picker = document.getElementById('appearance');
+    const key = 'sudokusss.appearance';
+    const root = document.documentElement;
+
+    function restoreAppearance() {
+      let saved;
+      try { saved = localStorage.getItem(key); } catch { return; }
+      picker.value = saved === 'light' || saved === 'dark' ? saved : 'system';
+      root.dataset.theme = picker.value;
+    }
+
+    restoreAppearance();
+    picker.hidden = false;
+    picker.addEventListener('change', () => {
+      root.dataset.theme = picker.value;
+      try {
+        if (picker.value === 'system') localStorage.removeItem(key);
+        else localStorage.setItem(key, picker.value);
+      } catch {}
+    });
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) restoreAppearance();
+    });
+  </script>
   <h1>Support</h1>
   <p>If you experience any issues with SudokuSSS, please contact our support team:</p>
   <ul>
     <li>Email: <a href="mailto:zhongzzdq@gmail.com">zhongzzdq@gmail.com</a></li>
   </ul>
 
-  <footer style="margin-top:40px;">
+  <footer>
     &copy; 2025 Zz Inc.
   </footer>
 </body>
