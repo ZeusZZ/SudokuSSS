@@ -34,16 +34,26 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      height: 100vh;
+      min-height: 100vh;
+      min-height: 100svh;
+      box-sizing: border-box;
       margin: 0;
       text-align: center;
-      padding: 0 1rem;
+      padding: 5rem 1rem 3rem;
       transition: background 0.3s ease, color 0.3s ease;
     }
 
     h1 {
       font-size: 2rem;
       margin-bottom: 40px;
+    }
+
+    .app-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem clamp(24px, 9vw, 80px);
+      max-width: 100%;
     }
 
     .app-item {
@@ -61,15 +71,15 @@
     }
 
     img.app-icon {
-      width: 120px;
-      height: 120px;
+      width: min(32vw, 120px);
+      height: min(32vw, 120px);
       border-radius: 22%;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
       margin-bottom: 15px;
     }
 
     .app-name {
-      font-size: 1.5rem;
+      font-size: clamp(1.125rem, 5vw, 1.5rem);
       font-weight: 600;
     }
 
@@ -91,10 +101,16 @@
 
   <h1>我的app</h1>
 
-  <a href="sudokusss.html" class="app-item">
-    <img src="icon.png" alt="SudokuSSS Icon" class="app-icon">
-    <div class="app-name">SudokuSSS</div>
-  </a>
+  <nav class="app-list" aria-label="应用官网">
+    <a href="/sudokusss" class="app-item">
+      <img src="/icon.png" alt="" class="app-icon">
+      <div class="app-name">SudokuSSS</div>
+    </a>
+    <a href="/pane" class="app-item">
+      <img src="/pane/assets/icon.png" alt="" class="app-icon">
+      <div class="app-name">Pane</div>
+    </a>
+  </nav>
 
 </body>
 </html>

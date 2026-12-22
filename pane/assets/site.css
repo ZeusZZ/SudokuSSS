@@ -1,0 +1,251 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: #10141e;
+  --muted: #575f71;
+  --blue: #245ce3;
+  --rule: #e3e6ed;
+  --width: min(1120px, 88%);
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, figure, p, ol { margin: 0 }
+body { background: linear-gradient(#f4f8ff, #fff 420px) no-repeat }
+a { text-decoration: none; color: inherit }
+a:hover, [aria-current], summary:hover { color: var(--blue) }
+:focus-visible { outline: 3px solid #4980ff; outline-offset: 4px }
+button, summary { cursor: pointer; color: inherit }
+button { background: transparent; border: 0; font: inherit; padding: 0 }
+summary { list-style: none }
+summary::-webkit-details-marker { display: none }
+svg { fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round }
+.symbols { position: absolute; width: 0; height: 0 }
+header, footer, nav, .brand, .languages summary, .download, .downloads, .toggle, .toggle button {
+  display: flex; align-items: center;
+}
+header, footer { width: var(--width); margin: auto; justify-content: space-between }
+header { gap: 12px; min-height: 88px; position: relative; z-index: 2 }
+.brand { gap: 11px; font-size: 25px; font-weight: 700; letter-spacing: -.045em }
+.brand img, dialog img { border-radius: 23%; box-shadow: 0 3px 7px #14275318 }
+header nav { gap: 36px; font-size: 15px; font-weight: 500 }
+nav > a, .languages summary { padding-block: 12px; text-align: center; overflow-wrap: anywhere }
+.languages { position: relative }
+.languages summary { gap: 7px }
+.languages svg:first-child { width: 18px }
+.languages svg:last-child { width: 11px }
+.languages div {
+  position: absolute; right: 0; padding: 5px; background: white; width: min(306px, 90vw); border-radius: 14px;
+  display: grid; grid-template-columns: 1fr 1fr; font-size: 14px;
+  max-height: min(66vh, 400px); overflow-y: auto; overscroll-behavior: contain;
+  box-shadow: 0 12px 35px #11265021; border: 1px solid var(--rule);
+}
+.languages a { display: block; padding: 11px; border-radius: 9px }
+.languages a:hover, .languages a[aria-current] { color: var(--blue); background: #f1f6ff }
+footer { padding: 26px 0; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px }
+footer small { font-size: inherit }
+footer nav { gap: 18px; justify-content: center; flex-wrap: wrap }
+footer span { color: #b4bac6 }
+
+/* Landing page */
+.home { background: white }
+.hero, #setup { text-align: center }
+.hero { padding-top: clamp(38px, 5.6vh, 76px); position: relative; isolation: isolate }
+.hero::before {
+  content: ""; position: absolute; inset: -90px 0 0; z-index: -1;
+  background: radial-gradient(ellipse 50% 44% at 54% 66%, #ffeddc99, transparent 98%),
+    radial-gradient(ellipse 50% 44% at 92% 57%, #cddfff88, transparent 98%),
+    radial-gradient(ellipse 50% 44% at 7% 56%, #d4edffba, transparent 98%),
+    linear-gradient(#fff, #f4f9ff 47%, #fff 94%);
+}
+h1, h2, h3 { text-wrap: balance; overflow-wrap: anywhere }
+.hero h1, .hero > p, .downloads { max-width: 94%; margin-inline: auto }
+html:lang(th) h1 { line-height: 1.35; letter-spacing: normal }
+.hero h1 { font-size: clamp(46px, 5.5vw, 80px); line-height: 1.08; letter-spacing: -.043em; word-spacing: .025em; font-weight: 700 }
+.hero em { font-style: normal; color: var(--blue); background: linear-gradient(106deg,#087edf,#5c50ef); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent }
+.hero > p { font-size: clamp(18px, 1.56vw, 23px); color: var(--muted); margin: 18px auto 0; letter-spacing: -.02em; line-height: 1.45; text-wrap: balance }
+.downloads { align-items: stretch; gap: 14px; justify-content: center; margin: 30px auto 0 }
+.download {
+  justify-content: center; min-height: 55px; gap: 10px; font-weight: 600; font-size: 17px;
+  padding: 0 25px; letter-spacing: -.02em; border-radius: 16px; transition: transform .2s, box-shadow .2s;
+}
+.download span { overflow-wrap: anywhere; text-wrap: balance }
+.download svg { width: 24px; height: 24px; flex-shrink: 0 }
+.mac { background: #101219; color: #fff; box-shadow: inset 0 1px 2px #ffffff3d, 0 4px 10px #0a122519 }
+.ios { background: #fff; border: 1px solid #d3d9e2; box-shadow: 0 3px 7px #10294509 }
+.mac:hover { color: #fff; background: #242732 }
+.download:hover { transform: translateY(-2px); box-shadow: 0 6px 18px #18345b1a }
+dialog:not([open]) { display: none }
+dialog { color: inherit; text-align: center; border: 0; border-radius: 26px; padding: 40px 30px; width: min(400px, 90%); box-shadow: 0 25px 100px #19254130 }
+dialog::backdrop { background: #10182e55; backdrop-filter: blur(5px) }
+dialog button { position: absolute; right: 10px; top: 10px; font-size: 25px; width: 42px; height: 42px }
+dialog h2 { margin: 20px 0 10px; letter-spacing: -.04em }
+dialog p { color: var(--muted); line-height: 1.55; margin: 12px 0 24px }
+
+/* Both displays use the same panorama. Container units scale the hardware as a unit. */
+figure { width: min(980px, 88%, max(790px, 111vh)); margin: clamp(42px, 6vh, 68px) auto 0; container-type: inline-size }
+.stage { position: relative; height: 40.6cqw; user-select: none }
+.laptop, .tablet, .lid, .base, .display, .menu, .dock { position: absolute }
+.laptop { inset: 0 auto 0 0; width: 72%; transition: left .4s }
+.lid, .tablet {
+  padding: .21cqw; background: linear-gradient(125deg, #b3b3b6, #525256 36%, #c1c2c5 80%, #4e4e4e);
+  box-shadow: inset 0 0 0 .095cqw #343438, 0 .2cqw .45cqw #17203424;
+}
+.lid { inset: 0 7.5% 4%; border-radius: 1.65cqw 1.65cqw .6cqw .6cqw }
+.lid::before, .tablet::before { content: ""; position: absolute; inset: .18cqw; border-radius: inherit; background: #09090b }
+.display {
+  inset: 1.02cqw 1.04cqw 1.55cqw;
+  background: #30568c url(coast.webp) left bottom / 109cqw auto no-repeat;
+  border-radius: .85cqw .85cqw .16cqw .16cqw; overflow: hidden;
+}
+.menu {
+  inset: 0 0 auto; background: #0b244c30; color: white; font-size: .74cqw;
+  display: flex; align-items: center; padding: 0 .95cqw; height: 1.75cqw; gap: .9cqw;
+}
+.menu svg { height: 1.04cqw; width: 1.04cqw }
+.menu .status { width: 4.2cqw; margin-left: auto }
+.menu::after {
+  content: ""; position: absolute; left: 45%; width: 10%; height: 94%; top: 0;
+  background: #09090b; border-radius: 0 0 .45cqw .45cqw;
+}
+.dock {
+  width: 43%; left: 28.5%; bottom: .45cqw; padding: .32cqw;
+  background: #eef3ff57; border-radius: .72cqw; backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 .06cqw #ffffff75;
+}
+.dock img { display: block; width: 100% }
+.dock img + img { position: absolute; width: 7.9%; left: 81.5%; top: .32cqw; border-radius: 24% }
+.base {
+  inset: auto 0 0; height: 2cqw; border-radius: .18cqw .18cqw 4% 4% / .18cqw .18cqw 80% 80%;
+  background: linear-gradient(#fff6 0%,transparent 12% 42%,#14161b44 68%,#05060aba 97%),
+    linear-gradient(90deg,#64666a,#e3e3e5 1%,#96979b 2%,#c5c6c9 5%,#dddfe2 50%,#b6b7bb 96%,#898a8d 98%,#dbdbdd 99%,#535458);
+  box-shadow: 0 .45cqw .65cqw -.3cqw #0009;
+}
+.base::after { content: ""; display: block; width: 14%; margin: auto; height: .78cqw; border-radius: 0 0 .8cqw .8cqw; background: linear-gradient(90deg,#88898e, #b1b2b6 8%,#bebec2 88%, #797a7e) }
+.laptop::before, .tablet::after {
+  content: ""; position: absolute; height: 3.5cqw; bottom: -1.9cqw; left: -4%; width: 108%; z-index: -1;
+  background: radial-gradient(ellipse,#10182e68,transparent 70%); filter: blur(.42cqw);
+}
+.tablet {
+  right: 0; bottom: -.5cqw; width: 41cqw; height: 30cqw; border-radius: 2.22cqw;
+  box-shadow: inset 0 0 0 .1cqw #232427, -.2cqw .35cqw .44cqw -.15cqw #0008;
+}
+.tablet .display { inset: 1.4cqw; border-radius: 1.04cqw; background-position: right bottom; background-size: 112cqw auto }
+[data-preview="iphone"] .laptop { left: 7.5% }
+[data-preview="iphone"] .tablet { width: 14.8cqw; height: 30.6cqw; right: 8%; border-radius: 2.55cqw }
+[data-preview="iphone"] .tablet .display { inset: .62cqw; border-radius: 2.05cqw; background-position: 92% 67%; background-size: 99cqw auto }
+[data-preview="iphone"] .tablet .display::before {
+  content: ""; display: block; width: 4.25cqw; height: 1.16cqw; border-radius: 2cqw; margin: .4cqw auto; background: black;
+}
+.toggle { width: fit-content; margin: 37px auto 0; padding: 4px; border-radius: 26px; background: #e8ecf39c; gap: 2px }
+.toggle button {
+  justify-content: center; gap: 8px; min-width: 100px; padding: 0 18px;
+  height: 38px; font-weight: 500; font-size: 15px; border-radius: 24px; color: var(--muted);
+}
+.toggle button:hover { color: var(--blue) }
+.toggle svg { height: 18px }
+.toggle [aria-pressed=true] { color: #111827; background: white; box-shadow: 0 1px 5px #1f326e24 }
+.toggle b { font-size: 11px; color: var(--blue); background: #e1eaff; padding: 3px 6px; border-radius: 6px }
+#setup { width: var(--width); margin: 0 auto; padding: 118px 0 96px }
+#setup h2 { font-size: clamp(36px,4vw,52px); letter-spacing: -.052em }
+#setup .toggle { margin-top: 24px }
+ol { display: grid; grid-template-columns: repeat(3,1fr); padding: 0; gap: 6%; margin: 58px auto; list-style: none; text-align: left }
+li svg { height: 36px; width: 36px; color: var(--blue); stroke-width: 1.45 }
+li h3 { font-size: 22px; letter-spacing: -.03em; margin: 20px 0 12px }
+li p, .limits { font-size: 16px; line-height: 1.65; color: var(--muted) }
+.limits { margin: 0 auto 12px; text-wrap: balance }
+.text-link, article a, .support main a { color: #1755d5; font-weight: 500 }
+.text-link:hover, article a:hover, .support main a:hover { text-decoration: underline }
+
+/* Support and legal pages */
+article, .support main { width: min(732px, 88%); margin: clamp(44px,7vw,90px) auto 96px; overflow-wrap: anywhere }
+article h1, .support h1 { font-size: clamp(40px,5vw,60px); line-height: 1.1; letter-spacing: -.05em; margin-bottom: 20px }
+article > small { display: block; color: var(--muted); margin-bottom: 34px; font-size: 15px }
+article p, .support main p { line-height: 1.76; font-size: 17px; margin-top: 14px; color: #424a59 }
+article h2, .support main h2 { font-size: 24px; letter-spacing: -.024em; margin-top: 44px }
+article a { text-decoration: underline; text-underline-offset: 3px }
+.support main h2 { margin-bottom: 20px }
+.support main details { border-block-start: 1px solid var(--rule) }
+.support main details:last-of-type { border-block-end: 1px solid var(--rule) }
+.support main summary { display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 18px; padding: 21px 0; gap: 20px }
+.support main summary::after { content: "+"; font-size: 24px; font-weight: 400 }
+.support main [open] summary::after { content: "−" }
+.support main details p { margin: -3px 0 22px }
+.support .contact { background: #f2f6ff; padding: 30px; border-radius: 20px; margin-top: 45px }
+.support .contact h2 { margin: 0 }
+.contact a { display: inline-block; margin-top: 16px; font-size: 19px }
+
+@media (max-width: 820px) {
+  :root { --width: 91% }
+  header { min-height: 76px }
+  header nav { gap: 22px }
+  .hero h1 { font-size: 5.85vw }
+  .hero > p { padding-inline: 20px }
+  figure { width: 94% }
+  #setup { padding: 88px 0 72px }
+  ol { display: block; max-width: 520px; margin: 44px auto }
+  li { position: relative; padding-left: 56px; margin-bottom: 30px }
+  li svg { position: absolute; left: 0; top: 1px; width: 32px; height: 32px }
+  li h3 { margin: 0 0 7px; font-size: 20px }
+  .limits { font-size: 15px; max-width: 480px }
+}
+@media (max-width: 640px) {
+  header { min-height: 70px }
+  .brand { gap: 7px; font-size: 21px }
+  .brand img { width: 35px; height: 35px }
+  header nav { font-size: 14px; gap: 17px }
+  .languages summary { gap: 4px }
+  .languages summary span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .hero { padding-top: 48px }
+  .hero h1 { font-size: clamp(36px, 10.15vw, 57px); margin: auto; max-width: 11em; line-height: 1.1 }
+  .hero h1 span { display: block }
+  html:not(:lang(en)) .hero h1 { font-size: min(8.6vw, 54px); max-width: 94% }
+  .hero > p { font-size: 17px; max-width: 400px; margin-top: 16px }
+  .downloads { gap: 9px; margin-top: 25px }
+  .download { min-height: 49px; padding: 7px 3.1vw; font-size: min(3.65vw, 16px); gap: 6px; border-radius: 14px }
+  .download svg { width: 1.4em; height: 1.4em }
+  html:lang(zh) .download { font-size: 16px; padding-inline: 5vw }
+  figure { margin-top: 46px }
+  .toggle { margin-top: 28px }
+  .toggle button { font-size: 14px; height: 36px; min-width: 88px; padding: 0 14px }
+  #setup { padding: 78px 0 56px; width: 87% }
+  li { padding-left: 44px }
+  li svg { width: 27px; height: 27px }
+  footer { flex-direction: column-reverse; padding: 16px 0 24px; gap: 10px; font-size: 13px }
+  footer nav { gap: 0 14px }
+  footer span { display: none }
+  article h2, .support main h2 { font-size: 22px }
+  article p, .support main p { font-size: 16px }
+  .support .contact { padding: 22px }
+}
+@media (max-width: 374px) {
+  header nav { gap: 11px; font-size: 13px }
+  .brand { font-size: 18px }
+  footer nav { gap: 6px }
+  .hero h1 { font-size: 10vw }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important }
+}
+@media (forced-colors: active) {
+  .hero em { -webkit-text-fill-color: currentColor }
+  .toggle [aria-pressed=true], .download { border: 2px solid }
+}
+
+/* Safari 15 lacks container units. Keep the same display proportions there. */
+@supports not (width: 1cqw) {
+  .stage { height: auto; aspect-ratio: 100 / 40.6 }
+  .lid, .tablet { padding: 2px; border-radius: 4% / 6% }
+  .lid::before, .tablet::before { inset: 1px }
+  .display { inset: 3% 2% 4%; border-radius: 2%; background-size: 185% auto }
+  .menu { display: none }
+  .dock { bottom: 2%; padding: 1%; border-radius: 5px }
+  .dock img + img { top: 14%; left: 80% }
+  .base { height: 5%; border-radius: 0 0 4% 4% / 0 0 70% 70% }
+  .base::after { height: 40% }
+  .tablet { width: 41%; height: 74%; bottom: -1% }
+  .tablet .display { inset: 5% 4%; border-radius: 4%; background-size: 290% auto }
+  [data-preview="iphone"] .tablet { width: 15%; height: 75%; border-radius: 16% / 8% }
+  [data-preview="iphone"] .tablet .display { inset: 2.5% 5%; border-radius: 13% / 6%; background-size: 735% auto }
+}

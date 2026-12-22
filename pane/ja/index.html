@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pane · Mac にもう一枚の画面を。</title>
+  <meta name="description" content="iPad や iPhone に Mac のデスクトップを拡張したり、同じ画面を表示したりできます。">
+  <link rel="alternate" hreflang="en" href="/pane">
+  <link rel="alternate" hreflang="zh-Hans" href="/pane/zh">
+  <link rel="alternate" hreflang="zh-Hant" href="/pane/zh-Hant">
+  <link rel="alternate" hreflang="ja" href="/pane/ja">
+  <link rel="alternate" hreflang="ko" href="/pane/ko">
+  <link rel="alternate" hreflang="fr" href="/pane/fr">
+  <link rel="alternate" hreflang="de" href="/pane/de">
+  <link rel="alternate" hreflang="es" href="/pane/es">
+  <link rel="alternate" hreflang="pt" href="/pane/pt">
+  <link rel="alternate" hreflang="it" href="/pane/it">
+  <link rel="alternate" hreflang="ru" href="/pane/ru">
+  <link rel="alternate" hreflang="nl" href="/pane/nl">
+  <link rel="alternate" hreflang="th" href="/pane/th">
+  <link rel="alternate" hreflang="vi" href="/pane/vi">
+  <link rel="alternate" hreflang="x-default" href="/pane">
+  <link rel="icon" href="/pane/assets/icon.png">
+  <link rel="apple-touch-icon" href="/pane/assets/icon.png">
+  <link rel="stylesheet" href="/pane/assets/site.css">
+  <script defer src="/pane/assets/site.js"></script>
+</head>
+<body class="home">
+  <header>
+    <a class="brand" href="/pane/ja"><img src="/pane/assets/icon.png" alt="" width="42" height="42">Pane</a>
+    <nav>
+      <a href="/pane/ja#setup">使い方</a>
+      <a href="/pane/ja/support">サポート</a>
+      <details class="languages">
+        <summary>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>
+          <span>日本語</span>
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>
+        </summary>
+        <div><a lang="en" hreflang="en" href="/pane">English</a><a lang="zh-Hans" hreflang="zh-Hans" href="/pane/zh">简体中文</a><a lang="zh-Hant" hreflang="zh-Hant" href="/pane/zh-Hant">繁體中文</a><a lang="ja" hreflang="ja" href="/pane/ja" aria-current="page">日本語</a><a lang="ko" hreflang="ko" href="/pane/ko">한국어</a><a lang="fr" hreflang="fr" href="/pane/fr">Français</a><a lang="de" hreflang="de" href="/pane/de">Deutsch</a><a lang="es" hreflang="es" href="/pane/es">Español</a><a lang="pt" hreflang="pt" href="/pane/pt">Português</a><a lang="it" hreflang="it" href="/pane/it">Italiano</a><a lang="ru" hreflang="ru" href="/pane/ru">Русский</a><a lang="nl" hreflang="nl" href="/pane/nl">Nederlands</a><a lang="th" hreflang="th" href="/pane/th">ไทย</a><a lang="vi" hreflang="vi" href="/pane/vi">Tiếng Việt</a></div>
+      </details>
+    </nav>
+  </header>
+  <main><svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.1 1c.1 1.4-.5 2.8-1.4 3.8-.9 1.1-2.4 1.8-3.7 1.7-.2-1.4.5-2.8 1.4-3.8 1-1 2.5-1.7 3.7-1.7ZM21 17.2c-.4 1.1-.8 2.1-1.5 3.1-1 1.5-2 3-3.7 3-1.5 0-2-1-4-1s-2.6 1-4 1c-1.6.1-2.8-1.6-3.8-3.1-2.1-3.1-3.7-8.7-1.4-12.1a5.9 5.9 0 0 1 5-2.8c1.6 0 3.1 1.1 4.1 1.1s2.9-1.3 4.9-1.1c.9 0 3.2.4 4.6 2.5-.1.1-2.8 1.7-2.8 4.9.1 3.6 3.2 4.8 3.3 4.9Z" transform="translate(1 .3) scale(.94)"/></symbol>
+  <symbol id="devices" viewBox="0 0 26 24"><path d="M11 22H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v2M8.5 19h2.7"/><rect x="14" y="8.5" width="10" height="14" rx="2"/><path d="M18 20h2"/></symbol>
+  <symbol id="monitor" viewBox="0 0 24 24"><rect x="1.5" y="3" width="21" height="14.5" rx="2"/><path d="M8 21h8m-4-3.5V21m0-15v8m-3-3 3 3 3-3"/></symbol>
+  <symbol id="usb" viewBox="0 0 24 24"><path d="M4 3h6v5H4zM3 8h8v4a4 4 0 0 1-8 0zM7 16v1a5 5 0 0 0 10 0v-5M14 6h6v3a3 3 0 0 1-6 0zM15 2h4v4h-4z"/></symbol>
+  <symbol id="wireless" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 13a10.5 10.5 0 0 1 14 0M8.5 16.5a5.5 5.5 0 0 1 7 0M12 20h.1"/></symbol>
+  <symbol id="pair" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="3"/><path stroke-width="2.4" d="M6 12h.1M10 12h.1M14 12h.1M18 12h.1"/></symbol>
+</svg>
+<section class="hero">
+  <h1>Mac に<em>もう一枚の画面</em>を。</h1>
+  <p>iPad や iPhone に Mac のデスクトップを拡張したり、同じ画面を表示したりできます。</p>
+  <div class="downloads"><a class="download mac" href="https://dl.pane.zzdd.site/Pane-1.0.0-94.dmg"><svg aria-hidden="true"><use href="#apple"/></svg><span>Mac 版を入手</span></a><a class="download ios" href="https://apps.apple.com/app/id6849564069"><svg aria-hidden="true"><use href="#devices"/></svg><span>iOS 版を入手</span></a></div>
+  
+  <figure data-preview="ipad">
+  <div class="stage" role="img" aria-label="Mac のデスクトップを別の画面に拡張した例">
+    <div class="laptop">
+      <div class="lid">
+        <div class="display">
+          <div class="menu"><svg><use href="#apple"/></svg><b>Finder</b>File　 Edit　 View　 Go　 Window　 Help
+            <svg class="status" viewBox="0 0 58 14"><path d="M1 3h17v9H1zM20 6v3m6-4q6-6 12 0m-10 2q4-4 8 0m-6 2q2-2 4 0m-2 2h.1M51 9l3 3"/><path fill="white" d="M3 5h13v5H3z"/><circle cx="48" cy="6" r="3.8"/></svg>9:41 AM
+          </div>
+          <div class="dock"><img alt="" src="/pane/assets/dock.svg"><img alt="" src="/pane/assets/icon.png"></div>
+        </div>
+      </div>
+      <div class="base"></div>
+    </div>
+    <div class="tablet"><div class="display"></div></div>
+  </div>
+  <figcaption class="toggle" role="group" aria-label="プレビューする端末">
+    <button data-device="ipad" aria-pressed="true"><svg viewBox="0 0 22 18"><rect x="1" y="1" width="20" height="16" rx="2.6"/><path d="M9 14.3h4"/></svg>iPad</button>
+    <button data-device="iphone" aria-pressed="false"><svg viewBox="0 0 14 20"><rect x="1.5" y="1" width="11" height="18" rx="2.6"/><path d="M6 3.5h2"/></svg>iPhone</button>
+  </figcaption>
+</figure>
+
+</section>
+<section id="setup">
+  <h2>使い方</h2>
+  <div class="toggle" role="group" aria-label="使い方">
+    <button data-connection="usb" aria-pressed="true">USB</button>
+    <button data-connection="wifi" aria-pressed="false">Wi-Fi <b>Pro</b></button>
+  </div>
+  <ol>
+    <li><svg aria-hidden="true"><use href="#monitor"/></svg><h3>1. 両方にインストール</h3><p>Mac で Pane を「アプリケーション」にドラッグし、起動して画面収録を許可します。iPad または iPhone で Pane を開きます。</p></li>
+    <li id="usb-step"><svg aria-hidden="true"><use href="#usb"/></svg><h3>2. USB で接続</h3><p>データ転送用ケーブルでつなぎ、ロックを解除します。求められたら「信頼」をタップし、両方で「USB ケーブル」を選びます。</p></li>
+    <li id="wifi-step" hidden><svg aria-hidden="true"><use href="#wireless"/></svg><h3>2. 同じネットワークに参加</h3><p>Pane Pro では両方で「ローカルネットワーク」を選び、アクセスを許可します。受信側に表示されたアドレスを Mac に入力します。</p></li>
+    <li><svg aria-hidden="true"><use href="#pair"/></svg><h3>3. ペアリングして共有</h3><p>Mac から接続し、初回は6桁のコードを入力します。ウインドウを右へ移すか「メイン画面を複製」を選びます。</p></li>
+  </ol>
+  <p class="limits">USB は端末ごとに毎日60分無料です。Pane Pro なら時間無制限の USB 接続と Wi-Fi 接続が使えます。</p>
+  <a class="text-link" href="/pane/ja/support">接続のヘルプ <span aria-hidden="true">→</span></a>
+</section>
+<dialog aria-labelledby="download-title">
+  <form method="dialog"><button aria-label="閉じる">×</button></form>
+  <img src="/pane/assets/icon.png" width="66" height="66" alt="">
+  <h2 id="download-title" data-mac="Mac 用 Pane" data-ios="iPad・iPhone 用 Pane">近日公開</h2>
+  <strong>近日公開</strong>
+  <p data-mac="公開後、ここからインストーラを入手できます。macOS 13 以降が必要です。" data-ios="公開後、ここから App Store に移動できます。iOS または iPadOS 15 以降が必要です。"></p>
+  <a class="text-link" href="/pane/ja/support">サポート →</a>
+</dialog>
+</main>
+  <footer><small>© 2026 Pane</small><nav><a href="/pane/ja/privacy">プライバシーポリシー</a><span aria-hidden="true">|</span><a href="/pane/ja/terms">利用規約</a><span aria-hidden="true">|</span><a href="/pane/ja/support">サポート</a></nav></footer>
+</body>
+</html>

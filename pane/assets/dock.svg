@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 394 32">
+  <defs>
+    <rect id="tile" width="32" height="32" rx="8"/>
+    <ellipse id="petal" cx="16" cy="9" rx="3.6" ry="6.4" opacity=".85"/>
+  </defs>
+  <use href="#tile" fill="#40a9ff"/>
+  <path d="M21 0Q15 7 14 18H19Q19 27 22 32H24Q32 32 32 24V8Q32 0 24 0" fill="#eee"/>
+  <path d="M8 8V12M24 8V12M6 20Q16 27 26 20" stroke="#152546" fill="none" stroke-width="2"/>
+  <g transform="translate(36)">
+    <use href="#tile" fill="#eee"/><circle cx="16" cy="16" r="14" fill="#008dfe"/>
+    <circle cx="16" cy="16" r="12" stroke="white" stroke-width="2" stroke-dasharray="1 2" fill="none"/>
+    <path fill="#ff4038" d="M26 6 14 14 18 18Z"/><path fill="white" d="M6 26 14 14 18 18Z"/>
+  </g>
+  <g transform="translate(72)">
+    <use href="#tile" fill="#36dc62"/><ellipse cx="16" cy="15" rx="12" ry="10" fill="white"/><path d="M10 21 6 27 16 23" fill="white"/>
+  </g>
+  <g transform="translate(108)">
+    <use href="#tile" fill="#229efa"/><rect x="4" y="7" width="24" height="18" rx="2" fill="white"/><path d="M4 8 16 17 28 8" fill="none" stroke="#229efa" stroke-width="2"/>
+  </g>
+  <g transform="translate(144)">
+    <use href="#tile" fill="white"/><use href="#petal" fill="orange"/><use href="#petal" fill="#f84224" transform="rotate(45 16 16)"/><use href="#petal" fill="#fb3274" transform="rotate(90 16 16)"/><use href="#petal" fill="#ab5bbb" transform="rotate(135 16 16)"/><use href="#petal" fill="#007eff" transform="rotate(180 16 16)"/><use href="#petal" fill="#16ccba" transform="rotate(225 16 16)"/><use href="#petal" fill="#78cf16" transform="rotate(270 16 16)"/><use href="#petal" fill="#ffd93c" transform="rotate(315 16 16)"/>
+  </g>
+  <g transform="translate(180)">
+    <use href="#tile" fill="#fff"/><path d="M0 8Q0 0 8 0H24Q32 0 32 8V10H0" fill="#ff5059"/>
+    <path d="M11 14 8 16M11 14V27M17 14H24L18 27" fill="none" stroke="#222" stroke-width="2.3"/>
+  </g>
+  <g transform="translate(216)">
+    <use href="#tile" fill="white"/><path d="M0 8Q0 0 8 0H24Q32 0 32 8V10H0" fill="#ffcd28"/><path d="M0 15H32M0 21H32M0 27H32" stroke="#ccc"/>
+  </g>
+  <g transform="translate(252)">
+    <use href="#tile" fill="#fc3159"/><path d="M12 23V10L25 7V21M12 13L25 10" stroke="white" fill="none" stroke-width="2.4"/><g fill="white"><ellipse cx="9" cy="24" rx="4" ry="3.5"/><ellipse cx="22" cy="21.5" rx="4" ry="3.5"/></g>
+  </g>
+  <g transform="translate(288)">
+    <use href="#tile" fill="#20202c"/><path d="M7 8 14 16 7 24M17 24H26" stroke="#eee" fill="none" stroke-width="2"/>
+  </g>
+  <path d="M364 1V31" stroke="#fff" opacity=".45"/>
+  <path fill="#eee" d="M371 4H394L391 28Q391 31 382 31T374 28Z"/><ellipse cx="382" cy="4" rx="11" ry="3" fill="#a5b3cc"/>
+</svg>
