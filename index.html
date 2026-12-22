@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SudokuSSS – Enjoy Classic Sudoku</title>
+  <title>小玩意儿</title>
   <link rel="icon" href="icon.png" type="image/png">
   <style>
     :root {
@@ -13,7 +13,6 @@
       --btn-bg: #007aff;
       --btn-bg-hover: #005ed9;
       --btn-shadow: rgba(0, 122, 255, 0.3);
-      --footer-color: #777;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -24,7 +23,6 @@
         --btn-bg: #0a84ff;
         --btn-bg-hover: #006edb;
         --btn-shadow: rgba(10, 132, 255, 0.4);
-        --footer-color: #888;
       }
     }
 
@@ -43,79 +41,60 @@
       transition: background 0.3s ease, color 0.3s ease;
     }
 
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 40px;
+    }
+
+    .app-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--text-color);
+      transition: transform 0.2s ease;
+    }
+
+    .app-item:hover {
+      transform: scale(1.05);
+    }
+
     img.app-icon {
       width: 120px;
       height: 120px;
       border-radius: 22%;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-      margin-bottom: 20px;
-      cursor: pointer;
-      transition: transform 0.2s ease;
+      margin-bottom: 15px;
     }
 
-    img.app-icon:hover {
-      transform: scale(1.05);
-    }
-
-    h1 {
-      font-size: 1.8rem;
-      margin-bottom: 10px;
-    }
-
-    p {
-      font-size: 1rem;
-      color: var(--subtext-color);
-      max-width: 400px;
-      line-height: 1.6;
-      margin-bottom: 25px;
-    }
-
-    a.download-btn {
-      background: var(--btn-bg);
-      color: #fff;
-      padding: 12px 24px;
-      border-radius: 12px;
-      text-decoration: none;
+    .app-name {
+      font-size: 1.5rem;
       font-weight: 600;
-      box-shadow: 0 4px 8px var(--btn-shadow);
-      transition: background 0.2s ease;
     }
 
-    a.download-btn:hover {
-      background: var(--btn-bg-hover);
-    }
-
-    footer {
+    .page-title {
       position: absolute;
-      bottom: 20px;
-      font-size: 0.9rem;
-      color: var(--footer-color);
-    }
-
-    footer a {
-      color: var(--btn-bg);
-      text-decoration: none;
+      top: 20px;
+      left: 20px;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text-color);
+      margin: 0;
+      z-index: 10;
     }
   </style>
 </head>
 <body>
 
-  <a href="https://apps.apple.com/us/app/sudokusss/id6753180890" target="_blank">
+  <div class="page-title">小玩意儿</div>
+
+  <h1>我的app</h1>
+
+  <a href="sudokusss.html" class="app-item">
     <img src="icon.png" alt="SudokuSSS Icon" class="app-icon">
+    <div class="app-name">SudokuSSS</div>
   </a>
-
-  <h1>SudokuSSS</h1>
-  <p>Challenge your brain with multiple difficulty levels, enjoy smooth gameplay, and sharpen your logic skills!</p>
-
-  <a class="download-btn" href="https://apps.apple.com/us/app/sudokusss/id6753180890" target="_blank">
-    Download on the App Store
-  </a>
-
-  <footer>
-    <a href="privacy.html">Privacy Policy</a> |
-    <a href="terms.html">Terms of Use</a> |
-    <a href="support.html">Support</a>
-  </footer>
 
 </body>
 </html>
