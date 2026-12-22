@@ -1,208 +1,61 @@
-# SudokuSSS
+# zzdd.site 官网
 
-This repository contains a Sudoku solver and related resources for the SudokuSSS project.
+仓库名保留为 SudokuSSS。本站使用 Nginx 直接提供静态页面，网站根目录为 `/var/www/sudokusss`。主站文件沿用现有路径。服务器上的独立应用 `/docstore` 继续由原代理处理。
 
-## 部署说明
+| 内容 | 维护位置 |
+| --- | --- |
+| 主站、站点域名和广告声明 | 本仓库的 `index.html`、`CNAME`、`app-ads.txt` |
+| SudokuSSS 介绍、隐私、条款、支持和图标 | 本仓库的 `sudokusss.html`、`privacy.html`、`terms.html`、`support.html`、`icon.png` |
+| Pane 官网页面、翻译、下载地址 | [MirrorApp](https://github.com/ZeusZZ/MirrorApp) 的 `website/` |
+| Pane 发布文件和对应规则 | 此处的 `pane/` 和 `nginx/pane.conf`，由同步脚本生成并提交 |
+| 域名配置 | [nginx/docstore.conf](nginx/docstore.conf) |
+| 上传、备份、验收、回滚 | [操作手册](docs/zzdd-site-update.md) |
 
-本项目包含一个静态网站服务器，用于在服务器上部署 SudokuSSS 应用页面。
+## 一键发布与回滚
 
-### 文件结构
-
-```
-SudokuSSSPages/
-├── app/                    # 服务器应用代码
-│   ├── server.js          # Express 服务器主文件
-│   ├── config.json        # 服务器配置文件
-│   └── package.json       # Node.js 依赖配置
-├── deploy.sh              # 一键部署脚本
-├── index.html             # 首页
-├── privacy.html           # 隐私政策页面
-├── terms.html             # 服务条款页面
-├── app-ads.txt            # 广告配置文件
-└── README.md              # 本文件
-```
-
-### 快速部署
-
-#### 1. 配置服务器
-
-编辑 `app/config.json` 文件，设置服务器端口（默认 3001）：
-
-```json
-{
-  "port": 3001
-}
-```
-
-**注意**: 确保端口未被其他服务占用。如果与 DocStore 在同一服务器，建议使用不同的端口。
-
-#### 2. 一键部署
-
-在项目根目录执行：
+在 Mac 上进入 SudokuSSS 仓库根目录，将服务器地址换成自己的 SSH 登录地址。首次发布建议先预检。
 
 ```bash
-# 添加执行权限（首次运行）
-chmod +x deploy.sh
-
-# 执行部署脚本
-./deploy.sh
+SERVER='root@你的阿里云公网IP'
+bash scripts/publish.sh "$SERVER" --sync-pane --dry-run
+bash scripts/publish.sh "$SERVER" --sync-pane
 ```
 
-部署脚本会自动完成以下操作：
-- 检查 Node.js 和 PM2 环境
-- 安装 PM2（如果未安装）
-- 安装项目依赖
-- 启动应用并配置 PM2 自动启动
+只发布网站仓库中已有的内容时，省略 `--sync-pane`。只上传增量包涉及的文件。服务器会备份差异、合并更新、按需检查及重载 Nginx，并从服务器本机验收 HTTPS。验收失败会尝试恢复备份。
 
-#### 3. 验证部署
-
-部署完成后，访问以下地址验证：
-
-- 首页: `http://服务器IP:端口/` 或 `http://服务器IP:端口/index.html`
-- 隐私政策: `http://服务器IP:端口/privacy.html`
-- 服务条款: `http://服务器IP:端口/terms.html`
-- 广告配置: `http://服务器IP:端口/app-ads.txt`
-
-### 常用命令
-
-#### PM2 管理命令
+需要撤销最近一次成功发布时，单独执行下面的命令。
 
 ```bash
-# 查看应用状态
-pm2 status
-
-# 查看应用日志
-pm2 logs sudokusss
-
-# 重启应用
-pm2 restart sudokusss
-
-# 停止应用
-pm2 stop sudokusss
-
-# 删除应用
-pm2 delete sudokusss
-
-# 查看详细信息
-pm2 show sudokusss
+bash scripts/rollback.sh "$SERVER"
 ```
 
-#### 手动启动（不使用 PM2）
+预检、按编号回滚、适用范围及手动上传 ZIP 的用法见[操作手册](docs/zzdd-site-update.md)。脚本仅处理自己创建的备份。运行 `python3 -m unittest discover -s scripts` 可在本地模拟发布和回滚。
 
-```bash
-cd app
-npm install
-node server.js
+## 更新 Pane
+
+使用 Python 3.9 或更高版本，无需安装依赖。将 MirrorApp 和 SudokuSSS 放在同一父目录。修改 `MirrorApp/website/config.json` 或对应文案后，从 SudokuSSS 仓库根目录运行以下命令。
+
+```sh
+python3 scripts/site.py --sync-pane
+git status --short
 ```
 
-### 配置说明
+脚本先运行 Pane 官网测试，再从同级仓库的当前工作区构建并同步，最后生成增量 ZIP。若发现已经废弃的文件，脚本会列出文件名，请确认后单独处理。不要手改 `pane/`，也不要把 DMG 或本机配置放入该目录。安装包由下载域名单独托管。
 
-#### config.json
+在 MirrorApp 提交源码变更，在 SudokuSSS 提交发布结果。同步与打包不会执行 Git 提交、推送或服务器操作。
 
-```json
-{
-  "port": 3001,  // 服务器监听端口
-  "description": "SudokuSSS 静态网站服务器配置"
-}
+## 只更新主站或 SudokuSSS
+
+本仓库保存了最新同步的 Pane，因此单独检出本仓库也能打包。下列命令按需选择。
+
+```sh
+python3 scripts/site.py
+python3 scripts/site.py --full
 ```
 
-### 与 DocStore 共存
+- 默认生成 `dist/zzdd-site-deploy.zip`，与现有增量部署流程兼容。
+- `--full` 生成 `dist/zzdd-site-full.zip`，额外包含根目录的三份 SudokuSSS 正文和图标。更新这些文件要使用完整包。
 
-如果 SudokuSSS 与 DocStore 部署在同一服务器：
+部署时只把包内 `sudokusss/` 的内容合并到网站根目录。`nginx/` 放在网站目录之外。若规则未改，无需重载 Nginx。新旧 SudokuSSS 网址共用一份正文，旧链接的停用步骤见操作手册第 7 节。
 
-1. **使用不同端口**:
-   - DocStore: 默认 3000
-   - SudokuSSS: 默认 3001
-
-2. **使用 Nginx 反向代理**（推荐）:
-
-   在 Nginx 配置中添加：
-
-   ```nginx
-   # DocStore
-   server {
-       listen 80;
-       server_name your-domain.com;
-       
-       location / {
-           proxy_pass http://localhost:3000;
-           proxy_http_version 1.1;
-           proxy_set_header Upgrade $http_upgrade;
-           proxy_set_header Connection 'upgrade';
-           proxy_set_header Host $host;
-           proxy_cache_bypass $http_upgrade;
-       }
-   }
-
-   # SudokuSSS
-   server {
-       listen 80;
-       server_name sudokusss.your-domain.com;  # 或使用不同路径
-       
-       location / {
-           proxy_pass http://localhost:3001;
-           proxy_http_version 1.1;
-           proxy_set_header Host $host;
-       }
-   }
-   ```
-
-3. **直接访问 IP**:
-
-   如果希望直接通过 IP 访问 SudokuSSS，可以：
-   - 将 SudokuSSS 配置为 80 端口（需要 root 权限）
-   - 或使用 Nginx 根据路径分发：
-     - `/` → DocStore (3000)
-     - `/sudokusss/` → SudokuSSS (3001)
-
-### 故障排查
-
-#### 端口被占用
-
-```bash
-# 检查端口占用
-netstat -tulpn | grep :3001
-# 或
-lsof -i :3001
-
-# 修改端口：编辑 app/config.json，修改 port 值
-```
-
-#### 应用无法启动
-
-1. 检查 Node.js 版本: `node -v` (需要 >= 14.0.0)
-2. 检查依赖安装: `cd app && npm install`
-3. 查看错误日志: `pm2 logs sudokusss`
-
-#### 文件未找到
-
-确保以下文件存在于项目根目录：
-- `index.html`
-- `privacy.html`
-- `terms.html`
-- `app-ads.txt`
-
-### 更新部署
-
-更新文件后，重启应用：
-
-```bash
-pm2 restart sudokusss
-```
-
-### 卸载
-
-```bash
-# 停止并删除 PM2 进程
-pm2 delete sudokusss
-
-# 删除 PM2 配置（可选）
-pm2 save
-```
-
-### 技术支持
-
-如有问题，请检查：
-1. PM2 日志: `pm2 logs sudokusss`
-2. 服务器系统日志
-3. 网络连接和防火墙设置
+运行 `python3 scripts/test_site.py` 可以在临时目录中验证独立打包、两种 ZIP 的文件清单和 Pane 页面的 Nginx 路径。
