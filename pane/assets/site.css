@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light dark;
   font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   color: #10141e;
   --muted: #575f71;
@@ -222,6 +223,34 @@ article a { text-decoration: underline; text-underline-offset: 3px }
   footer nav { gap: 6px }
   .hero h1 { font-size: 10vw }
 }
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: #f3f5fa;
+    --canvas: #0f1116;
+    --panel: #1c2230;
+    --muted: #b1bbce;
+    --blue: #92baff;
+    --rule: #303848;
+    background: var(--canvas);
+  }
+  body { background: linear-gradient(#151e30, var(--canvas) 420px) no-repeat }
+  .home { background: var(--canvas) }
+  .hero::before {
+    background: radial-gradient(ellipse 52% 47% at 55% 64%, #45335670, transparent),
+      radial-gradient(ellipse 80% 45% at 50% 52%, #1c4074a6, transparent);
+  }
+  .hero em { background-image: linear-gradient(106deg, #78ccff, #afa5ff) }
+  .languages div, dialog, .support .contact, .toggle { background: var(--panel) }
+  .languages a:hover, .languages a[aria-current], .toggle b { background: #293d60 }
+  .mac { color: #10141e; background: #f3f5fa }
+  .mac:hover { color: #10141e; background: #dae5ff }
+  .ios { background: var(--panel); border-color: #465067 }
+  .toggle [aria-pressed=true] { color: #fff; background: #39455c }
+  article p, .support main p { color: #cbd2df }
+  .text-link, article a, .support main a { color: var(--blue) }
+  footer span { color: #68748b }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
 }
