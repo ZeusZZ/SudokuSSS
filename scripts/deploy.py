@@ -54,9 +54,16 @@ def normalized(text):
     return ' '.join(re.sub(r'(?m)^\s*#.*$', '', text).split())
 
 
+FAMILY_INCLUDE = 'include /etc/nginx/snippets/family-schedule.conf;'
+PANE_INCLUDE = 'include /etc/nginx/snippets/pane.conf;'
+
+
 def site_config(current, template):
     # Only migrate the known two-server layout. Never replace an unrelated virtual host.
     old = normalized(current)
+    # The optional family service owns its snippet. Keep its include in place.
+    if old.count(FAMILY_INCLUDE) == 1:
+        old = old.replace(PANE_INCLUDE + ' ' + FAMILY_INCLUDE, PANE_INCLUDE)
     for candidate in (template, template.replace('# return 404;', 'return 404;')):
         if old == normalized(candidate):
             return current

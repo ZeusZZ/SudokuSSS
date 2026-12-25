@@ -154,6 +154,8 @@ sudo ls -l "$WEB/pane/index.html" "$WEB/pane/terms/index.html" "$SNIP"
 
 ### 更新域名配置，只选一种方式
 
+**已上线 FamilySchedule 时使用方式 B**，保留 Pane 引用后的 `include /etc/nginx/snippets/family-schedule.conf;`。自动发布脚本会保留这一行。FamilySchedule 的单独更新见[发布手册](family-schedule.md)。
+
 **A.** 如果 `$CONF` 是 zzdd.site 独立文件，且文件仅包含你提供的两个 server 块，可以执行下面这条命令。若另有证书管理或自定义设置，请用方式 B。
 
 ```bash

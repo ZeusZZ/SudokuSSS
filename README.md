@@ -8,6 +8,7 @@
 | SudokuSSS 介绍、隐私、条款、支持和图标 | 本仓库的 `sudokusss.html`、`privacy.html`、`terms.html`、`support.html`、`icon.png` |
 | Pane 官网页面、翻译、下载地址 | [MirrorApp](https://github.com/ZeusZZ/MirrorApp) 的 `website/` |
 | Pane 发布文件和对应规则 | 此处的 `pane/` 和 `nginx/pane.conf`，由同步脚本生成并提交 |
+| FamilySchedule 发布、创建家长账号和回滚 | [独立发布手册](docs/family-schedule.md) |
 | 域名配置 | [nginx/docstore.conf](nginx/docstore.conf) |
 | 上传、备份、验收、回滚 | [操作手册](docs/zzdd-site-update.md) |
 
