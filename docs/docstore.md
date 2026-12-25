@@ -15,7 +15,7 @@ bash scripts/docstore.sh "$SERVER" --dry-run
 预检会读取三张表，打印数量并检查字段、主键、关联关系、备份权限、已有 PostgreSQL 实例和 PM2 工作目录。应用运行时还会检查 HTTPS 登录页和公开内容查询接口。预检不会停服、建库、改配置或打印业务内容。预检未通过时保留输出，勿发送 .env、密码、连接串、备份文件或 PM2 的完整环境。
 
 - 现有 PM2 单进程名称应为 docstore，工作目录 /var/www/docstore，端口 3000。不要手动删除 PM2 进程。
-- 服务器的 .env.local 需有原 DATABASE_URL 和 JWT_SECRET。如已有 DB_PRIMARY 和 DATABASE_URL_REMOTE，需与实际主库一致。不要提前切换 DB_PRIMARY。若 PM2 或其他环境文件也覆盖数据库配置，先核对来源。
+- 服务器的 .env.local 需有原 DATABASE_URL 和 JWT_SECRET。如已有 DB_PRIMARY 和 DATABASE_URL_REMOTE，需与实际主库一致。不要提前切换 DB_PRIMARY。[Next.js 生产环境按变量加载](https://nextjs.org/docs/14/app/building-your-application/configuring/environment-variables#environment-variable-load-order)。.env 和 .env.production 中旧的 DATABASE_URL 会被 .env.local 的同名变量覆盖，预检会提示并忽略旧值。PM2 直接注入、.env.production.local 的数据库配置或其他文件中的主库选择变量仍会阻止切换。不要直接在应用目录运行 Prisma 数据库写入命令，Prisma CLI 可能读取旧 .env。
 - 支持 Supabase 的 db.项目名.supabase.co 直连和共享 pooler 地址，数据库名 postgres。连接串中的密码需进行 URI 编码。管理命令保留原主机和账号，使用 5432 端口的直连或 [Session 模式](https://supabase.com/docs/guides/database/connecting-to-postgres)，通过 TLS 连接。Prisma 原有参数保留给应用。若主机仅支持 IPv4，请确认能连接项目的共享池。
 - 先确认没有旧的定时回传、其他应用写入同一套表或外部 rsync 任务。不要再运行 DocStore 原来的 deploy.sh、scripts/backup-db.sh、switch-db.sh 和 migrate-from-supabase.sh。特别是旧回传可能覆盖 Supabase 上的对象。工具会拦截已知的 /etc/cron.d/docstore-backup 文件，但无法识别所有自定义定时任务。
 - 与 FamilySchedule 共用 PostgreSQL 17，但仅为 DocStore 创建 docstore 库和 docstore_app 普通账号。若已有同名的未托管库或账号，工具会停止。不会改动 PostgreSQL 全局配置、Nginx、FamilySchedule、系统 Node.js 或其他 PM2 应用。
@@ -98,7 +98,7 @@ bash scripts/docstore.sh "$SERVER" --restore-local 0123456789abcdef01234567
 bash scripts/docstore.sh "$SERVER"
 ```
 
-只适用于 PM2 通过 npm 或 Next 启动、代码和运行配置分离的项目。首次替换旧 rsync 目录之前，确认其中没有需要继续提供的自定义文件、上传内容或其他配置。新版本先由独立构建账号 npm ci 和构建，完成后短暂停服、切换应用目录、带入当前 .env.local、重启并验收。保留旧目录 /var/www/.docstore-releases/old-*。现有 PM2 配置不重建。若服务器上另外有 .env、.env.production 等配置文件，发布会停止。首次代码发布前先做好备份，停止使用原 rsync 更新命令。
+只适用于 PM2 通过 npm 或 Next 启动、代码和运行配置分离的项目。首次替换旧 rsync 目录之前，确认其中没有需要继续提供的自定义文件、上传内容或其他配置。新版本先由独立构建账号 npm ci 和构建，完成后短暂停服、切换应用目录、带入当前 .env.local、重启并验收。保留旧目录 /var/www/.docstore-releases/old-*。现有 PM2 配置不重建。若 .env、.env.production 只含被覆盖的 DATABASE_URL 和注释，构建完成后随同当前配置保留。其他额外设置需要先核对。首次代码发布前先做好备份，停止使用原 rsync 更新命令。
 
 ```bash
 bash scripts/docstore.sh "$SERVER" --rollback

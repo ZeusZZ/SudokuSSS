@@ -29,6 +29,7 @@ TIMER = UNIT.with_suffix('.timer')
 TOOL = STATE / 'backup.zip'
 DB_KEYS = ('DATABASE_URL', 'DATABASE_URL_REMOTE', 'DATABASE_URL_LOCAL', 'DB_PRIMARY')
 LOG = 'docstore'
+DB_ASSIGNMENT = re.compile(r'^\s*(?:export\s+)?(' + '|'.join(DB_KEYS) + r')\s*(?:=|:\s)')
 
 
 def settings(raw):
@@ -56,13 +57,22 @@ def settings(raw):
 def read_config():
     require(APP.is_dir() and APP.resolve() == APP and ENV.is_file() and not ENV.is_symlink(),
             '需要真实目录 /var/www/docstore 和 .env.local。')
-    for name in ('.env.production.local', '.env.production', '.env'):
-        other = APP / name
-        if other.exists():
-            require(not set(settings(other.read_bytes())).intersection(DB_KEYS),
-                    name + ' 也定义了数据库，请先核对线上配置。')
     raw = ENV.read_bytes()
     values = settings(raw)
+    require(values.get('DATABASE_URL'), '.env.local 需要明确指定 DATABASE_URL。')
+    # next start loads .env.production.local before .env.local, then .env.production and .env.
+    # Only the legacy DATABASE_URL is guaranteed to stay explicit across both switch directions.
+    for name in ('.env.production.local', '.env.production', '.env'):
+        other = APP / name
+        require(not other.is_symlink(), name + ' 为软链接，请先核对配置。')
+        if other.exists():
+            matches = (DB_ASSIGNMENT.match(line) for line in
+                       other.read_text(encoding='utf-8-sig').splitlines())
+            keys = {match[1] for match in matches if match}
+            if name != '.env.production.local' and 'DATABASE_URL' in keys:
+                keys.remove('DATABASE_URL')
+                print(name + ' 的 DATABASE_URL 已由 .env.local 覆盖，忽略旧值。')
+            require(not keys, name + ' 另有数据库配置 ' + ', '.join(sorted(keys)) + '，请先核对。')
     require(values.get('JWT_SECRET'), '未找到 JWT_SECRET，请先核对现有环境。')
     mode = values.get('DB_PRIMARY', 'remote')
     require(mode in ('remote', 'local') and ('DB_PRIMARY' in values or not values.get('DATABASE_URL_LOCAL')),
@@ -113,6 +123,8 @@ def process():
     item = matches[0]
     require(item.get('pm_cwd') == str(APP) and item.get('status') in ('online', 'stopped'),
             'PM2 工作目录或进程状态与预期不符。')
+    require((item.get('NODE_ENV') or (item.get('env') or {}).get('NODE_ENV') or 'production')
+            == 'production', 'PM2 未使用生产环境，请核对 NODE_ENV。')
     require(not any(key in item or key in (item.get('env') or {}) for key in DB_KEYS),
             'PM2 直接注入了数据库配置，可能覆盖 .env.local，请先核对。')
     return item
@@ -316,6 +328,24 @@ def build(bundle, values):
     return stage
 
 
+def legacy_files():
+    """Carry shadowed URL-only files through a code release without losing other settings."""
+    result = {}
+    for name in ('.env.production.local', '.env.production', '.env'):
+        path = APP / name
+        if not path.exists():
+            continue
+        content = path.read_bytes()
+        for line in content.decode('utf-8-sig').splitlines():
+            if not line.strip() or line.lstrip().startswith('#'):
+                continue
+            require(name != '.env.production.local' and
+                    re.match(r'^\s*(?:export\s+)?DATABASE_URL\s*=', line),
+                    name + ' 包含额外设置，请在代码发布前核对。')
+        result[name] = content
+    return result
+
+
 def replace_tree(target, raw):
     require(target.parent == RELEASES and target.is_dir() and not target.is_symlink(), '版本目录异常')
     old = RELEASES / ('old-' + secrets.token_hex(10))
@@ -353,9 +383,11 @@ def publish(bundle, raw, values, rollback=False):
         require((APP / '.zzdd-revision').read_text() == plan['current'], '代码已另行变动')
         target = RELEASES / plan['previous']
     else:
-        require(not any((APP / f).exists() for f in ('.env', '.env.production', '.env.production.local')),
-                '请先核对其他环境文件，避免发布时遗漏设置。')
+        legacy = legacy_files()
         target = build(bundle, values)
+        require(legacy_files() == legacy, '构建期间其他环境配置发生变化。')
+        for name, content in legacy.items():
+            write_env(content, app_uid(item), target / name)
     previous = replace_tree(target, raw)
     if rollback:
         record.unlink()

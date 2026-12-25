@@ -67,6 +67,46 @@ class DocStoreTests(unittest.TestCase):
         self.assertEqual(values['DATABASE_URL_REMOTE'], values['DATABASE_URL'])
         self.assertEqual(values['JWT_SECRET'], 'dummy')
 
+    def test_old_database_url_is_shadowed_through_switches(self):
+        old = b'# legacy\nDATABASE_URL="postgresql://old:ignored@previous.invalid/db"\n'
+        for name in ('.env', '.env.production'):
+            (app.APP / name).write_bytes(old)
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(app.read_config()[2].url, REMOTE)
+            app.ENV.write_bytes(app.new_env(ENV, self.local.fresh(), self.remote))
+            raw, _, active, remote = app.read_config()
+            self.assertFalse(active.remote)
+            self.assertEqual(remote.url, REMOTE)
+            app.ENV.write_bytes(app.new_env(raw, remote, remote))
+            self.assertEqual(app.read_config()[2].url, REMOTE)
+        self.assertEqual(app.legacy_files(), {'.env': old, '.env.production': old})
+        self.assertNotIn('previous.invalid', output.getvalue())
+        self.assertNotIn(REMOTE, output.getvalue())
+
+    def test_database_overrides_still_block(self):
+        for name, key in [('.env.production.local', 'DATABASE_URL'), ('.env', 'DB_PRIMARY'),
+                          ('.env.production', 'DATABASE_URL_REMOTE'), ('.env', 'DATABASE_URL_LOCAL')]:
+            other = app.APP / name
+            other.write_text('export ' + key + '=ignored\n')
+            with self.assertRaisesRegex(RuntimeError, key):
+                app.read_config()
+            other.unlink()
+        (app.APP / '.env').write_text('DATABASE_URL=old\nENABLE_SIGNUP=false\n')
+        self.assertEqual(app.read_config()[2].url, REMOTE)
+        with self.assertRaisesRegex(RuntimeError, '额外设置'):
+            app.legacy_files()
+        app.ENV.write_bytes(b'JWT_SECRET=dummy\n')
+        with self.assertRaisesRegex(RuntimeError, '明确指定 DATABASE_URL'):
+            app.read_config()
+
+    def test_pm2_priority(self):
+        for variables in ({'DATABASE_URL': 'inherited'}, {'NODE_ENV': 'test'}):
+            item = dict(pm_cwd=str(app.APP), status='online', env=variables)
+            rows = json.dumps([dict(name='docstore', pm2_env=item)]).encode()
+            with patch.object(app, 'pm2', return_value=subprocess.CompletedProcess([], 0, stdout=rows)):
+                with self.assertRaisesRegex(RuntimeError, 'PM2'):
+                    app.process()
+
     def test_reject_wrong_target(self):
         for url, remote in [(LOCAL, True), (REMOTE, False), (LOCAL.replace('docstore?', 'family_schedule?'), False),
                             (REMOTE + '&schema=auth', True), (REMOTE + '&host=localhost', True),
