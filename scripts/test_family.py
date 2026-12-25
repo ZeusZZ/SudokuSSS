@@ -112,6 +112,17 @@ class FamilyTests(unittest.TestCase):
         self.assertEqual(app.CURRENT.resolve(), first)
         self.assertEqual((app.STATE / 'latest').read_text(), 'good')
 
+    def test_managed_service_upgrade(self):
+        new = app.unit('/usr/bin/node')
+        self.assertIn(b'postgresql-17.service', new)
+        app.UNIT.write_bytes(new.replace(b' postgresql-17.service', b''))
+        app.check_service(new)
+        app.UNIT.write_bytes(new)
+        app.check_service(new)
+        app.UNIT.write_bytes(new + b'custom')
+        with self.assertRaises(RuntimeError):
+            app.check_service(new)
+
     def test_guard_postgres(self):
         with patch.object(app, 'sql', side_effect=['123', '', 't', 'fsapp']):
             with self.assertRaisesRegex(RuntimeError, '拒绝接管'):

@@ -93,7 +93,7 @@ def check_web(before):
 def unit(node):
     return '''[Unit]
 Description=FamilySchedule
-After=network.target postgresql.service
+After=network.target postgresql.service postgresql-17.service
 [Service]
 User=fsapp
 WorkingDirectory=/var/www/FamilySchedule/current
@@ -403,6 +403,14 @@ def prerequisites(dry_run=False):
     return unit(node)
 
 
+def check_service(service):
+    if not UNIT.exists():
+        return
+    old = service.replace(b'After=network.target postgresql.service postgresql-17.service',
+                          b'After=network.target postgresql.service')
+    require(UNIT.read_bytes() in (old, service), '已有服务配置与预期不符，未覆盖')
+
+
 def preflight(service, snippet, enabled):
     managed = (STATE / 'cluster').is_file()
     paths = [ROOT, ROOT / 'releases', STATE, ENV.parent, ENV, UNIT, SNIP, Path(RUN['HOME'])]
@@ -418,8 +426,7 @@ def preflight(service, snippet, enabled):
                 and account.pw_shell.endswith('/nologin'), 'fsapp 系统用户冲突')
     if ENV.exists():
         validate_env()
-    if UNIT.exists():
-        require(UNIT.read_bytes() == service, '已有服务配置与预期不符，未覆盖')
+    check_service(service)
     if CURRENT.is_symlink():
         require(CURRENT.resolve(strict=True).parent == ROOT / 'releases' and
                 enabled and account and UNIT.exists() and ENV.exists(), '当前版本或配置不完整')
@@ -540,7 +547,8 @@ def publish(bundle, dry_run):
     release = ROOT / 'releases' / (time.strftime('%Y%m%d-%H%M%S-') + revision[:12] + '-' + secrets.token_hex(3))
     print('构建 ' + str(release), flush=True)
     build(bundle, release)
-    if not UNIT.exists():
+    check_service(service)
+    if not UNIT.exists() or UNIT.read_bytes() != service:
         write(UNIT, service)
     system('daemon-reload')
     activate(release, conf, original, target, snippet, before)
