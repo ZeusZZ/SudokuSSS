@@ -12,6 +12,18 @@
 | 域名配置 | [nginx/docstore.conf](nginx/docstore.conf) |
 | 上传、备份、验收、回滚 | [操作手册](docs/zzdd-site-update.md) |
 
+## 在另一台电脑上使用
+
+建议把 SudokuSSS、MirrorApp、FamilySchedule 和 DocStore 放在同一目录。在 SudokuSSS 仓库根目录执行命令。脚本也能从上一级目录找到原有的两层布局。无需移动仓库或修改 SourceTree。若有多份同名仓库，脚本会停止，可在当前终端指定绝对路径。只需指定有歧义或放在其他位置的仓库。
+
+```bash
+export MIRROR_SOURCE="$HOME/Code/MirrorApp"
+export FAMILY_SOURCE="$HOME/Code/FamilySchedule"
+export DOCSTORE_SOURCE="$HOME/Code/DocStore"
+```
+
+无需同步本地 .env、密钥、构建目录和 dist。各电脑单独配置 SSH，应用发布读取指定仓库已提交的 HEAD。
+
 ## 一键发布与回滚
 
 在 Mac 上进入 SudokuSSS 仓库根目录，将服务器地址换成自己的 SSH 登录地址。首次发布建议先预检。

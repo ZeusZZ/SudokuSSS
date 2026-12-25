@@ -10,7 +10,7 @@ SERVER='root@你的阿里云公网IP'
 bash scripts/family-schedule.sh "$SERVER" --dry-run
 ```
 
-也可以使用有 sudo 权限的 SSH 用户或 SSH 别名。Mac 需要 Python 3.9+、Git、ssh、scp 和 shasum。默认取 ../../FamilySchedule 的 Git HEAD。应用目录有未提交修改时停止。若移动过仓库，可提前执行 `export FAMILY_SOURCE=/实际路径/FamilySchedule`。
+也可以使用有 sudo 权限的 SSH 用户或 SSH 别名。Mac 需要 Python 3.9+、Git、ssh、scp 和 shasum。自动识别 ../FamilySchedule 或 ../../FamilySchedule，取 Git HEAD。应用目录有未提交修改时停止。若移动过仓库，可提前执行 `export FAMILY_SOURCE=/实际路径/FamilySchedule`。
 
 预检只上传临时包并检查服务器，未安装依赖、修改站点、创建账号或数据库。成功也不代表 npm 网络、构建和首次建表已经通过。首次清点时确认 /docstore 的响应状态与现网一致，如原来的 307。
 

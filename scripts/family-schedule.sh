@@ -11,7 +11,7 @@ work=$(mktemp -d)
 trap 'rm -f "$work/site.zip"; rmdir "$work"' EXIT
 case "$mode" in
     ''|--dry-run)
-        python3 scripts/family/package.py --output "$work/site.zip" ${FAMILY_SOURCE:+--source "$FAMILY_SOURCE"} ;;
+        python3 scripts/family/package.py --output "$work/site.zip" ;;
     --rollback|--create-parent|--setup-postgres)
         python3 scripts/family/package.py --output "$work/site.zip" --tools-only ;;
     *) echo '参数错误' >&2; exit 2 ;;

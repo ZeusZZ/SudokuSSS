@@ -8,6 +8,8 @@ import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZIP_DEFLATED
 
+from repositories import checkout
+
 ROOT = Path(__file__).resolve().parents[1]
 PANE = ROOT / 'pane'
 SNIPPET = ROOT / 'nginx/pane.conf'
@@ -27,7 +29,7 @@ def pane_files(folder):
 
 
 def sync_pane():
-    source = ROOT.parent / 'MirrorApp/website'
+    source = checkout('MirrorApp', 'MIRROR_SOURCE', 'website/build.py') / 'website'
     if not (source / 'build.py').is_file():
         raise SystemExit('Place the MirrorApp checkout next to SudokuSSS to sync Pane.')
     config = json.loads((source / 'config.json').read_text(encoding='utf-8'))

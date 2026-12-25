@@ -3,11 +3,13 @@ import argparse
 from pathlib import Path
 import re
 import subprocess
+import sys
 from zipfile import ZipFile, ZIP_DEFLATED
 
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parents[1]
-DEFAULT_SOURCE = SITE.parent.parent / 'FamilySchedule'
+sys.path.insert(0, str(HERE.parent))
+from repositories import checkout
 FILES = {'package.json', 'package-lock.json', 'next-env.d.ts', 'next.config.js',
          'postcss.config.js', 'tailwind.config.ts', 'tsconfig.json', '.eslintrc.json',
          'prisma/schema.prisma', 'middleware.ts'}
@@ -42,9 +44,13 @@ def pack(source, output, tools_only=False):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--source', type=Path, default=DEFAULT_SOURCE)
+    parser.add_argument('--source', type=Path)
     parser.add_argument('--output', type=Path, default=SITE / 'dist/family-schedule.zip')
     parser.add_argument('--tools-only', action='store_true')
     args = parser.parse_args()
+    if not args.tools_only and args.source is None:
+        args.source = checkout('FamilySchedule', 'FAMILY_SOURCE', 'app/login/page.tsx')
+    if args.source:
+        print('源码目录', args.source.resolve())
     pack(args.source, args.output, args.tools_only)
     print(args.output)
