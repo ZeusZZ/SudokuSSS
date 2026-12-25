@@ -22,17 +22,4 @@ esac
 work=$(mktemp -d)
 trap 'rm -f "$work/site.zip"; rmdir "$work"' EXIT
 python3 scripts/docstore/package.py --output "$work/site.zip" $flag
-digest=$(shasum -a 256 "$work/site.zip" | awk '{print $1}')
-[[ $digest =~ ^[0-9a-f]{64}$ ]]
-remote=$(ssh "$server" 'mktemp -d /tmp/zzdd-docstore.XXXXXXXXXX')
-[[ $remote =~ ^/tmp/zzdd-docstore\.[a-zA-Z0-9]{10}$ ]]
-scp "$work/site.zip" "$server:$remote/site.zip"
-ssh -t "$server" "set -e
-cd '$remote'
-trap 'rm -f site.zip; rmdir $remote' EXIT
-echo '$digest  site.zip' | sha256sum -c -
-if [ \"\$(id -u)\" = 0 ]; then
-    python3 -I site.zip $mode $id
-else
-    sudo python3 -I site.zip $mode $id
-fi"
+bash scripts/remote.sh "$server" "$work/site.zip" "$mode" "$id"

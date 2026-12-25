@@ -34,17 +34,4 @@ else
     payload=dist/zzdd-site-deploy.zip
     if [[ -n $pages ]]; then payload=dist/zzdd-site-pages.zip; fi
 fi
-digest=$(shasum -a 256 "$payload" | awk '{print $1}')
-[[ $digest =~ ^[0-9a-f]{64}$ ]]
-remote=$(ssh "$server" 'mktemp -d /tmp/zzdd-site.XXXXXXXXXX')
-[[ $remote =~ ^/tmp/zzdd-site\.[A-Za-z0-9]{10}$ ]] || { echo '远程临时目录无效' >&2; exit 1; }
-scp "$payload" "$server:$remote/site.run"
-ssh -t "$server" "set -e
-cd '$remote'
-trap 'rm -f site.run; rmdir $remote' EXIT
-echo '$digest  site.run' | sha256sum -c -
-if [ \"\$(id -u)\" = 0 ]; then
-    python3 -I site.run $mode $id $check
-else
-    sudo python3 -I site.run $mode $id $check
-fi"
+bash scripts/remote.sh "$server" "$payload" "$mode" "$id" "$check"

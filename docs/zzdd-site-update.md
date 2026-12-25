@@ -4,7 +4,7 @@
 
 ## 一键更新
 
-Mac 需要 Python 3.9+、SSH 和 SCP。服务器使用系统 Nginx、Python 3.6+、curl、sha256sum，登录用户需要 root 或 sudo 权限。SSH 非默认端口可在 Mac 的 SSH 配置中设好主机别名，以别名替换下方登录地址。
+Mac 一键更新需要 Python 3.9+、OpenSSH 和 shasum，手动上传才需要 scp。服务器使用系统 Nginx、Python 3.6+、curl、sha256sum，登录用户需要 root 或 sudo 权限。SSH 非默认端口可在 Mac 的 SSH 配置中设好主机别名，以别名替换下方登录地址。
 
 在 Mac 进入网站仓库根目录。将服务器地址换成实际值。预检会打包上传、校验传输、检查线上配置和原有文件并列出差异。预检不改网站或 Nginx，正式发布才会测试新配置。两条命令按需分别执行。
 

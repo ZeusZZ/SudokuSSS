@@ -25,6 +25,18 @@ export DOCSTORE_SOURCE="$HOME/Code/DocStore"
 
 无需同步本地 .env、密钥、构建目录和 dist。各电脑单独配置 SSH，应用发布读取指定仓库已提交的 HEAD。
 
+## SSH 登录与连接提示
+
+官网、FamilySchedule、DocStore 的上传与执行通过 [OpenSSH 连接复用](https://man.openbsd.org/ssh_config#ControlMaster)共享一次登录。每次命令单独创建私有控制目录，退出时关闭该连接，异常中断时主连接空闲 60 秒后自动退出。不会保存密码，也不会修改用户 SSH 配置。已有 SSH 密钥或主机别名仍可使用。sudo、双因素认证和新建家长账号的密码可能另行提示。
+
+遇到 post-quantum 警告可以在 Mac 上执行以下只读检查。使用实际 SSH 地址或别名。
+
+```bash
+bash scripts/check-ssh.sh "$SERVER"
+```
+
+检查只显示本机版本、该主机的客户端混合密钥交换选项、服务器 RPM 版本和 sshd 配置中的混合密钥交换选项。sshd -T 读取磁盘配置，可能与当前运行的服务不同。参见 [OpenSSH 官方说明](https://www.openssh.com/pq.html)。如无共同选项，先确认系统支持的 OpenSSH 更新和配置，再另行安排维护。不要为消除提示直接覆盖或重启远程 sshd。
+
 ## 一键发布与回滚
 
 在 Mac 上进入 SudokuSSS 仓库根目录，将服务器地址换成自己的 SSH 登录地址。首次发布建议先预检。

@@ -16,17 +16,4 @@ case "$mode" in
         python3 scripts/family/package.py --output "$work/site.zip" --tools-only ;;
     *) echo '参数错误' >&2; exit 2 ;;
 esac
-digest=$(shasum -a 256 "$work/site.zip" | awk '{print $1}')
-[[ $digest =~ ^[0-9a-f]{64}$ ]]
-remote=$(ssh "$server" 'mktemp -d /tmp/family-schedule.XXXXXXXXXX')
-[[ $remote =~ ^/tmp/family-schedule\.[a-zA-Z0-9]{10}$ ]]
-scp "$work/site.zip" "$server:$remote/site.zip"
-ssh -t "$server" "set -e
-cd '$remote'
-trap 'rm -f site.zip; rmdir $remote' EXIT
-echo '$digest  site.zip' | sha256sum -c -
-if [ \"\$(id -u)\" = 0 ]; then
-    python3 -I site.zip $mode
-else
-    sudo python3 -I site.zip $mode
-fi"
+bash scripts/remote.sh "$server" "$work/site.zip" "$mode"
