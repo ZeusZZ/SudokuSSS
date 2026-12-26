@@ -1,4 +1,5 @@
 """Rebuild the localized app sites and store listings from the product repositories."""
+import argparse
 import json
 import os
 import re
@@ -49,7 +50,8 @@ def page_html(slug, code, c, config, page):
     alts = ''.join(f'<link rel="alternate" hreflang="{language(k)}" href="{ORIGIN}{route(slug,k,page)}">'
                    for k in LANGS)
     art = [f'<img src="{assets}/art{i}.png" alt="">' for i in range(4)]
-    plans = f'<h2>{t["plans"]}</h2><p>{t["ads"]}</p><p>{t["renew"]}</p>'
+    notice = escape(c['ads'])
+    plans = f'<h2>{t["plans"]}</h2><p>{notice}</p><p>{t["renew"]}</p>'
     if page:
         contents = {
             'support': f'<p>{escape(c["tip"])}</p><p>{t["help"]}</p>{contact}',
@@ -101,7 +103,21 @@ def listing(app, code, c):
                     yearly=dict(name=group, description=t['yearly'])), art=c['features'])
 
 
-def build(app):
+def save_release(file, defaults):
+    # Preserve App Store Connect settings entered after the first generation.
+    if file.exists():
+        saved = json.loads(file.read_text())
+        if saved['bundleId'] != defaults['bundleId']:
+            raise ValueError(f'Unexpected bundle ID in {file}')
+        if saved.get('appId') and defaults['appId'] and str(saved['appId']) != str(defaults['appId']):
+            raise ValueError(f'Conflicting App Store IDs in {file} and website/config.json')
+        version = defaults['version']
+        app_id = defaults['appId'] or saved.get('appId', '')
+        defaults.update(saved, version=version, appId=str(app_id))
+    write(file, defaults)
+
+
+def build(app, site_only=False):
     repo = checkout(app, app.upper()+'_SOURCE', 'website/config.json')
     source, store, slug = repo/'website', repo/'AppStore', app.lower()
     target = ROOT/slug
@@ -119,10 +135,11 @@ def build(app):
         c = json.loads((source/'content'/(code+'.json')).read_text())
         if c['name'] != settings['APP_DISPLAY_NAME_ZH' if code.startswith('zh') else 'APP_DISPLAY_NAME']:
             raise ValueError(f'Unexpected name in {app} {code}')
-        entry = records[code] = listing(app, code, c)
-        write(store/f'metadata/{code}.json', entry)
-        fields = {**entry['appInfo'], **entry['version'], 'termsUrl':entry['termsUrl']}
-        write(store/f'reference/{code}/listing.txt','\n\n'.join(k+'\n'+v for k,v in fields.items() if v)+'\n')
+        if not site_only:
+            entry = records[code] = listing(app, code, c)
+            write(store/f'metadata/{code}.json', entry)
+            fields = {**entry['appInfo'], **entry['version'], 'termsUrl':entry['termsUrl']}
+            write(store/f'reference/{code}/listing.txt','\n\n'.join(k+'\n'+v for k,v in fields.items() if v)+'\n')
         for page in PAGES:
             html = page_html(slug, code, c, config, page)
             path = route(slug, code, page)[1:]
@@ -133,9 +150,12 @@ def build(app):
                 return '="'+os.path.relpath(file, path)+'"'
             offline = re.sub(r'="/('+slug+r'[^"]*)"', relative, html)
             write(source/'preview'/Path(path).relative_to(slug)/'index.html', offline)
+    if site_only:
+        print(app, len(LANGS) * len(PAGES), 'pages, AppStore unchanged')
+        return
     write(store/'index.html', (HERE/'gallery.html').read_text().replace('__DATA__',
           json.dumps(records,ensure_ascii=False).replace('<',r'\u003c')))
-    write(store/'release.json',dict(appId=config['appId'],bundleId='com.zz.'+slug, platform='IOS',
+    save_release(store/'release.json',dict(appId=config['appId'],bundleId='com.zz.'+slug, platform='IOS',
           version=settings['MARKETING_VERSION'],firstRelease=True,suggestedPrimaryLocale='en-US',
           suggestedSkuIfNew=app.upper()+'-IOS-001', copyright='2026 '+app,
           primaryCategory='PRODUCTIVITY' if app=='DaySprout' else 'LIFESTYLE',secondaryCategory='UTILITIES',
@@ -148,5 +168,8 @@ def build(app):
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--site-only', action='store_true', help='Build website and offline previews, leave AppStore untouched')
+    args = parser.parse_args()
     for name in ('DaySprout','FoldNest'):
-        build(name)
+        build(name, site_only=args.site_only)

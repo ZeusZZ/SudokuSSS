@@ -89,9 +89,25 @@ python3 scripts/site.py --full
 
 ## 日芽与衣格 · 2026-12-26
 
-主站新增 DaySprout 和 FoldNest，随首页语言进入对应子站。中文显示「日芽」「衣格」，其他语言使用英文名。各子站与 Pane 使用相同的 14 种语言路径，英语使用应用根路径，简体用 zh，繁体用 zh-Hant。每种语言均有首页、support、privacy、terms。下载按钮在配置 App Store ID 后生成。订阅和广告为计划说明，上线前按实际数据处理及购买流程更新。
+主站新增 DaySprout 和 FoldNest，随首页语言进入对应子站。中文显示「日芽」「衣格」，其他语言使用英文名。各子站与 Pane 使用相同的 14 种语言路径，英语使用应用根路径，简体用 zh，繁体用 zh-Hant。每种语言均有首页、support、privacy、terms。下载按钮在配置 App Store ID 后生成。广告和 Firebase 说明来自各应用 website/content 中的 ads 字段。订阅仍为计划功能。
 
-应用仓库的 website/content、website/assets、website/config.json 是输入。本仓库 scripts/showcase 中的 locales.json、site.css、build.py、Render.swift 和 gallery.html 负责公共文案、页面与素材构建。修改这两套站点时，在本仓库执行下列命令。若仓库不在同一层，可分别设置 DAYSPROUT_SOURCE 和 FOLDNEST_SOURCE。
+### 只更新日芽和衣格的网站
+
+在 SudokuSSS 仓库根目录执行。前两步在本地生成两站及离线预览并检查素材，保留 AppStore 文案。已同步最新提交且未修改应用输入时，可以直接预检发布。预检会发送 ZIP 到服务器并显示差异，核对后再执行最后一行。
+
+```bash
+python3 scripts/showcase/build.py --site-only
+python3 scripts/showcase/validate.py
+SERVER='root@你的阿里云公网IP'
+bash scripts/publish.sh "$SERVER" --dry-run
+bash scripts/publish.sh "$SERVER"
+```
+
+发布脚本会打包本仓库的整站增量，包含已提交的 Pane 静态文件。仅更新这两款应用时省略 `--sync-pane`。核对 [日芽](https://zzdd.site/daysprout/zh)、[衣格](https://zzdd.site/foldnest/zh)、各自的隐私与支持页及 [app-ads.txt](https://zzdd.site/app-ads.txt)。回滚流程见上文。下载按钮读取各应用 website/config.json 的 appId，未填写时隐藏。
+
+### 重建官网和商店资料
+
+应用仓库的 website/content、website/assets、website/config.json 是输入。完整生成会覆盖两个应用的 metadata 和预览，并保留已有 release.json 的联系人、订阅及首发状态等设置。商店文案使用各应用根目录的 `bash AppStore/upload.sh` 单独校验和上传。本仓库 scripts/showcase 中的 locales.json、site.css、build.py、Render.swift 和 gallery.html 负责公共文案、页面与素材构建。修改这两套站点时，在本仓库执行下列命令。若仓库不在同一层，可分别设置 DAYSPROUT_SOURCE 和 FOLDNEST_SOURCE。
 
 ```sh
 # 仅在需要更新商店图片和插画时执行这两行
