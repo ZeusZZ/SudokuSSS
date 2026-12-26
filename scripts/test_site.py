@@ -22,7 +22,8 @@ class StaticSiteTests(unittest.TestCase):
             expected.update('sudokusss/' + name for name in (
                 'index.html', 'sudokusss.html', 'CNAME', 'app-ads.txt'))
             expected.update('sudokusss/' + p.relative_to(site).as_posix()
-                            for p in (site / 'pane').rglob('*') if p.is_file()
+                            for slug in ('pane', 'daysprout', 'foldnest')
+                            for p in (site / slug).rglob('*') if p.is_file()
                             and not p.name.startswith('.'))
             for mode, flags in [('deploy', []), ('pages', ['--with-pages']), ('full', ['--full'])]:
                 if flags:
@@ -34,6 +35,18 @@ class StaticSiteTests(unittest.TestCase):
                 with ZipFile(site / f'dist/zzdd-site-{mode}.zip') as archive:
                     self.assertCountEqual(archive.namelist(), expected if mode == 'full' else expected | {'__main__.py'})
                     self.assertIsNone(archive.testzip())
+                    rules = archive.read('nginx/pane.conf').decode()
+                    for slug in ('daysprout', 'foldnest'):
+                        pages = list((site / slug).rglob('index.html'))
+                        self.assertEqual(len(pages), 56)
+                        for page in pages:
+                            route = '/' + page.parent.relative_to(site).as_posix()
+                            self.assertIn(f'location = {route} {{ try_files {route}/index.html =404; }}', rules)
+                            html = page.read_text()
+                            self.assertEqual(html.count('hreflang='), 14)
+                            for link in re.findall('(?:href|src)="(/[^"]+)"', html):
+                                dest = site / link[1:]
+                                self.assertTrue((dest / 'index.html').exists() or dest.is_file(), link)
             sync = subprocess.run(command + ['--sync-pane'], cwd=site, capture_output=True, text=True)
             self.assertNotEqual(sync.returncode, 0)
             self.assertIn('MirrorApp', sync.stderr)

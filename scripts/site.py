@@ -56,6 +56,25 @@ def sync_pane():
         SNIPPET.write_text(rules, encoding='utf-8')
 
 
+APPS = ('daysprout', 'foldnest')
+
+
+def combined_rules():
+    # Keep the existing server include and Pane sync independent of the new sites.
+    rules = [SNIPPET.read_text(encoding='utf-8').rstrip()]
+    for slug in APPS:
+        pages = sorted((ROOT / slug).rglob('index.html'))
+        if len(pages) != 56:
+            raise ValueError(f'Incomplete site: {slug}')
+        for page in pages:
+            route = '/' + page.parent.relative_to(ROOT).as_posix()
+            rules.append(f'location = {route} {{ try_files {route}/index.html =404; }}')
+            for suffix in ('/', '/index.html'):
+                rules.append(f'location = {route}{suffix} {{ return 301 {route}$is_args$args; }}')
+        rules.append(f'location /{slug}/ {{ try_files $uri =404; }}')
+    return '\n'.join(rules) + '\n'
+
+
 def package(full=False, with_pages=False):
     mode = 'full' if full else 'pages' if with_pages else 'deploy'
     name = f'zzdd-site-{mode}.zip'
@@ -67,7 +86,10 @@ def package(full=False, with_pages=False):
                 bundle.write(ROOT / 'scripts/deploy.py', '__main__.py')
             bundle.write(ROOT / 'docs/package.md', 'README.md')
             bundle.write(ROOT / 'nginx/docstore.conf', 'nginx/docstore.conf')
-            bundle.write(SNIPPET, 'nginx/pane.conf')
+            bundle.writestr('nginx/pane.conf', combined_rules())
+            for slug in APPS:
+                for relative in pane_files(ROOT / slug):
+                    bundle.write(ROOT / slug / relative, f'sudokusss/{slug}/{relative.as_posix()}')
             extra = PAGES if full or with_pages else ()
             if full:
                 extra += ('icon.png',)

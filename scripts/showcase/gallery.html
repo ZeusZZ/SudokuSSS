@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>商店资料</title>
+<style>
+body{font:16px/1.6 system-ui;background:#f5f5f7;max-width:1150px;margin:auto;color:#222637;padding:3vw}
+nav,section,header{display:flex;flex-wrap:wrap;align-items:center;gap:14px}nav{position:sticky;top:0;background:#f5f5f7;padding:14px 0}
+a{color:#4355a5}button,select{font:inherit;border-radius:10px;border:1px solid #d4d6de;background:white;padding:6px 12px;cursor:pointer}
+section{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0}img{display:block;width:100%;border-radius:12px}article{background:white;margin:12px 0;padding:16px 20px;border-radius:16px}
+p{white-space:pre-wrap;overflow-wrap:anywhere}button{float:right}details img{max-width:540px;margin:10px auto}
+@media(max-width:680px){section{grid-template-columns:1fr 1fr}nav{position:static}}
+</style>
+<header><h1>商店资料</h1><a href="review-notes.txt">审核备注</a><a href="release.json">发行配置</a><a href="README.md">提交清单</a></header>
+<nav><select aria-label="语言" id="language"></select><select aria-label="设备" id="screenType"><option>iPhone</option><option>iPad</option></select><a id="json">JSON</a><a id="listing">纯文本</a><a id="preview">官网预览</a></nav>
+<section></section>
+<details><summary>标题图与搜索图</summary><img src="creative/header.png" alt="标题图"><img id="search" alt="搜索图"></details>
+<main></main>
+<script>
+const records=__DATA__;
+const $=s=>document.querySelector(s);
+for(const code of Object.keys(records))$('#language').add(new Option(code,code));
+$('#language').value='zh-Hans';
+function show(){
+ const code=$('#language').value,device=$('#screenType').value,r=records[code];
+ document.title=$('h1').textContent=r.appInfo.name+' · App Store';
+ $('#json').href='metadata/'+code+'.json';
+ $('#listing').href='reference/'+code+'/listing.txt';
+ $('#preview').href='../website/preview/'+(r.language==='en'?'':(r.language==='zh-Hans'?'zh':r.language)+'/')+'index.html';
+ $('#search').src='creative/search/'+code+'.jpg';
+ $('section').replaceChildren();$('main').replaceChildren();
+ r.art.forEach(([name],i)=>{const a=document.createElement('a'),img=new Image();img.alt=name;img.src=a.href='screenshots/'+code+'/'+device+'/0'+(i+1)+'.jpg';a.append(img);$('section').append(a)});
+ const fields={...r.appInfo,...r.version,termsUrl:r.termsUrl,'订阅草稿':JSON.stringify(r.subscriptions,null,2)};
+ for(const [label,text] of Object.entries(fields)){
+  if(!text)continue;
+  const box=document.createElement('article'),b=document.createElement('button'),p=document.createElement('p');
+  b.textContent='复制';p.textContent=text;p.lang=r.language;
+  b.onclick=async()=>{try{await navigator.clipboard.writeText(text);b.textContent='已复制'}catch{const range=document.createRange();range.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(range);b.textContent='已选中，请复制'}};
+  box.append(b,label,p);$('main').append(box);
+ }
+}
+$('nav').onchange=show;show();
+</script></html>

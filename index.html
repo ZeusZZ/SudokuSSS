@@ -151,6 +151,14 @@
       <img src="/pane/assets/icon.png" alt="" class="app-icon">
       <div class="app-name">Pane</div>
     </a>
+    <a href="/daysprout" id="daysprout" class="app-item">
+      <img src="/daysprout/assets/icon.png" alt="" class="app-icon">
+      <div class="app-name">DaySprout</div>
+    </a>
+    <a href="/foldnest" id="foldnest" class="app-item">
+      <img src="/foldnest/assets/icon.png" alt="" class="app-icon">
+      <div class="app-name">FoldNest</div>
+    </a>
   </nav>
 
   <script>
@@ -182,7 +190,11 @@
       document.getElementById('apps').textContent = heading;
       select.setAttribute('aria-label', label);
       const path = lang === 'zh-Hans' ? 'zh' : lang;
-      document.getElementById('pane').href = lang === 'en' ? '/pane' : '/pane/' + path;
+      for (const [slug, english, chinese] of [['pane','Pane','Pane'],['daysprout','DaySprout','日芽'],['foldnest','FoldNest','衣格']]) {
+        const app = document.getElementById(slug);
+        app.href = '/' + slug + (lang === 'en' ? '' : '/' + path);
+        app.querySelector('.app-name').textContent = lang.startsWith('zh') ? chinese : english;
+      }
     }
 
     select.value = initialLanguage();

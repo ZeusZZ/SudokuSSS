@@ -86,3 +86,21 @@ python3 scripts/site.py --full
 部署时只把包内 `sudokusss/` 的内容合并到网站根目录。`nginx/` 放在网站目录之外。若规则未改，无需重载 Nginx。新旧 SudokuSSS 网址共用一份正文，旧链接的停用步骤见操作手册第 7 节。
 
 运行 `python3 scripts/test_site.py` 可以在临时目录中验证独立打包、三种 ZIP 的文件清单和 Pane 页面的 Nginx 路径。
+
+## 日芽与衣格 · 2026-12-26
+
+主站新增 DaySprout 和 FoldNest，随首页语言进入对应子站。中文显示「日芽」「衣格」，其他语言使用英文名。各子站与 Pane 使用相同的 14 种语言路径，英语使用应用根路径，简体用 zh，繁体用 zh-Hant。每种语言均有首页、support、privacy、terms。下载按钮在配置 App Store ID 后生成。订阅和广告为计划说明，上线前按实际数据处理及购买流程更新。
+
+应用仓库的 website/content、website/assets、website/config.json 是输入。本仓库 scripts/showcase 中的 locales.json、site.css、build.py、Render.swift 和 gallery.html 负责公共文案、页面与素材构建。修改这两套站点时，在本仓库执行下列命令。若仓库不在同一层，可分别设置 DAYSPROUT_SOURCE 和 FOLDNEST_SOURCE。
+
+```sh
+# 仅在需要更新商店图片和插画时执行这两行
+bash scripts/showcase/render.sh ../DaySprout
+bash scripts/showcase/render.sh ../FoldNest
+python3 scripts/showcase/build.py
+python3 scripts/showcase/validate.py
+python3 scripts/site.py
+python3 -m unittest discover -s scripts
+```
+
+请分别提交两套应用的输入、商店资料、离线预览，以及本站的 daysprout 和 foldnest。独立打包不需要应用仓库。打包时将两个新站的路由合并进 ZIP 内的 nginx/pane.conf，原始 nginx/pane.conf 仍由 Pane 独立生成。手动部署也应使用 ZIP 内的合并文件。脚本会检查页面、插画与样式，继续沿用原有备份和回滚流程。此次没有更改服务器。

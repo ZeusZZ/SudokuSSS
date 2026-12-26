@@ -92,12 +92,15 @@ def plan(bundle, conf):
             continue
         rel = name[len('sudokusss/'):]
         require(rel in ('index.html', 'sudokusss.html', 'CNAME', 'app-ads.txt') + EXISTING
-                or re.fullmatch(r'pane/(?:[\w-]+/)*[\w-]+\.(?:html|css|js|webp|png|svg)', rel),
+                or re.fullmatch(r'(?:pane|daysprout|foldnest)/(?:[\w-]+/)*[\w-]+\.(?:html|css|js|webp|png|svg)', rel),
                 '未知发布文件 ' + name)
         files[WEB / rel] = bundle.read(name)
     for rel in ('index.html', 'sudokusss.html', 'CNAME', 'app-ads.txt',
                 'pane/index.html', 'pane/assets/icon.png', 'pane/assets/site.css'):
         require(files.get(WEB / rel), '缺少发布文件 ' + rel)
+    for slug in ('daysprout', 'foldnest'):
+        for asset in ('index.html', 'assets/icon.png', 'assets/site.css'):
+            require(files.get(WEB / slug / asset), '缺少发布文件 ' + slug + '/' + asset)
     for rel in EXISTING:
         if WEB / rel not in files:
             require((WEB / rel).is_file(), '增量更新缺少原文件 ' + rel)
@@ -133,6 +136,11 @@ def verify(docstore, retired):
         pages[route] = rel
     require({'/pane', '/pane/privacy', '/pane/terms', '/pane/support'} <= set(pages),
             'Pane 路由不完整')
+    for slug in ('daysprout', 'foldnest'):
+        require(sum(r == '/' + slug or r.startswith('/' + slug + '/') for r in pages) == 56,
+                slug + ' 路由不完整')
+        for asset in ('site.css', 'icon.png', 'art0.png', 'art1.png', 'art2.png', 'art3.png'):
+            pages['/' + slug + '/assets/' + asset] = slug + '/assets/' + asset
     for asset in ('site.css', 'site.js', 'icon.png', 'coast.webp', 'dock.svg'):
         pages['/pane/assets/' + asset] = 'pane/assets/' + asset
     for route, rel in pages.items():
