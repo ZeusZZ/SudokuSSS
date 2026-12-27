@@ -1,5 +1,6 @@
 """Use real ZIPs and temporary website files. Stub only the Nginx and HTTPS boundary."""
 import contextlib
+import hashlib
 import io
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -56,7 +57,7 @@ class DeployTests(unittest.TestCase):
                 '/pane/terms/index.html?from=app': '/pane/terms?from=app'}.get(route)
         if dest:
             return 301, b'', 'https://zzdd.site' + dest
-        path = self.web / route.lstrip('/')
+        path = self.web / route.partition('?')[0].lstrip('/')
         if path.is_dir():
             path = path / 'index.html'
         elif not path.exists():
@@ -83,6 +84,11 @@ class DeployTests(unittest.TestCase):
         self.assertEqual((self.web / 'terms.html').read_text(), 'original terms.html')
         self.assertEqual((self.web / '.next/file').read_text(), 'keep')
         self.http.assert_any_call('/pane/zh/terms')
+        for slug in ('foldnest', 'daysprout'):
+            for name in ('site.css', 'demo.js'):
+                path = f'/{slug}/assets/{name}'
+                version = hashlib.sha256(self.bundle.read('sudokusss' + path)).hexdigest()[:12]
+                self.http.assert_any_call(path + '?v=' + version)
         self.nginx.reset_mock()
         deploy.deploy(self.bundle)
         self.assertEqual(len(list((self.root / 'backup').glob('*/manifest.json'))), 1)

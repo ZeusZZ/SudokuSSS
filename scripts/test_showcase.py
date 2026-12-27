@@ -41,6 +41,14 @@ class ProductWebsiteTest(unittest.TestCase):
                     patch.object(build, 'translations', return_value=defaultdict(lambda: 'Label')), \
                     patch.object(build, 'LANGS', {'en-US': build.LANGS['en-US']}):
                 build.build('DaySprout', site_only=True)
+                home = Path(tmp) / 'daysprout/index.html'
+                before = home.read_text()
+                (website / 'demo.js').write_text('// changed')
+                build.build('DaySprout', site_only=True)
+                after = home.read_text()
+                self.assertNotEqual(before.split('demo.js?v=')[1], after.split('demo.js?v=')[1])
+                self.assertEqual(before.split('demo.js?v=')[0], after.split('demo.js?v=')[0])
+                self.assertNotIn('?v=', (website / 'preview/index.html').read_text())
             self.assertEqual((repo / 'AppStore/release.json').read_text(), 'preserved')
             self.assertFalse((repo / 'AppStore/metadata').exists())
             for root in [Path(tmp) / 'daysprout', website / 'preview']:

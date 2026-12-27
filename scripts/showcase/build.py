@@ -1,5 +1,6 @@
 """Rebuild the localized app sites and store listings from the product repositories."""
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -192,6 +193,9 @@ def build(app, site_only=False):
         shutil.copyfile(icon, folder/'icon.png')
         for i in range(4):
             shutil.copyfile(source/f'assets/art{i}.png', folder/f'art{i}.png')
+    # The public URL changes only when the deployed file changes. Keep file:// previews plain.
+    versions = {name: hashlib.sha256((target/'assets'/name).read_bytes()).hexdigest()[:12]
+                for name in ('site.css', 'demo.js')}
     for code in LANGS:
         c = json.loads((source/'content'/(code+'.json')).read_text())
         if c['name'] != settings['APP_DISPLAY_NAME_ZH' if code.startswith('zh') else 'APP_DISPLAY_NAME']:
@@ -205,7 +209,11 @@ def build(app, site_only=False):
         for page in PAGES:
             html = page_html(slug, code, c, config, page, strings)
             path = route(slug, code, page)[1:]
-            write(ROOT/path/'index.html', html)
+            public = html
+            for name, version in versions.items():
+                url = f'/{slug}/assets/{name}'
+                public = public.replace(f'"{url}"', f'"{url}?v={version}"')
+            write(ROOT/path/'index.html', public)
             # An offline copy navigates between files even without a local server.
             def relative(m):
                 file = m[1] if '/assets/' in m[1] else m[1]+'/index.html'

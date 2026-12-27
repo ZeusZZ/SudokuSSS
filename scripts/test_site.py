@@ -1,4 +1,5 @@
 """Exercise packaging with no MirrorApp checkout or previously built ZIP."""
+import hashlib
 from pathlib import Path
 import re
 import shutil
@@ -45,7 +46,11 @@ class StaticSiteTests(unittest.TestCase):
                             html = page.read_text()
                             self.assertEqual(html.count('hreflang='), 14)
                             for link in re.findall('(?:href|src)="(/[^"]+)"', html):
-                                dest = site / link[1:]
+                                path, _, query = link.partition('?')
+                                dest = site / path[1:]
+                                if dest.suffix in ('.js', '.css'):
+                                    data = archive.read('sudokusss' + path)
+                                    self.assertEqual(query, 'v=' + hashlib.sha256(data).hexdigest()[:12])
                                 self.assertTrue((dest / 'index.html').exists() or dest.is_file(), link)
             sync = subprocess.run(command + ['--sync-pane'], cwd=site, capture_output=True, text=True)
             self.assertNotEqual(sync.returncode, 0)

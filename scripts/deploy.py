@@ -143,8 +143,8 @@ def verify(docstore, retired):
             pages['/' + slug + '/assets/' + asset] = slug + '/assets/' + asset
         # Older rollback snapshots may predate these interactive home pages.
         home = (WEB / slug / 'index.html').read_text(encoding='utf-8')
-        for src in re.findall(r'src="(/' + slug + r'/assets/demo[-.][^"]+)"', home):
-            pages[src] = src[1:]
+        for src in re.findall(r'(?:href|src)="(/' + slug + r'/assets/(?:site\.css|demo\.js|demo-[\w-]+\.png)(?:\?v=[0-9a-f]+)?)"', home):
+            pages[src] = src[1:].partition('?')[0]
     for asset in ('site.css', 'site.js', 'icon.png', 'coast.webp', 'dock.svg'):
         pages['/pane/assets/' + asset] = 'pane/assets/' + asset
     for route, rel in pages.items():

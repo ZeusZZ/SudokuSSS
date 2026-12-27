@@ -1,4 +1,5 @@
 """Offline checks for the Xcode localizations, store metadata, art and file previews."""
+import hashlib
 import json
 import re
 import struct
@@ -82,8 +83,12 @@ def verify(app):
                         assert 'class="scene"' in hero and hero.count('assets/art') == 4, source
                         assert below.index('class="demo finder"') < below.index('id="tour"'), source
                         assert html.count('aria-controls="place-') == 3, source
-            for link in re.findall(r'src="(/[^"]+)"', live.read_text()):
-                assert (ROOT / link[1:]).is_file(), (live, link)
+            for link in re.findall(r'(?:src|href)="(/[^"]+/assets/[^"]+)"', live.read_text()):
+                path, _, query = link.partition('?')
+                asset = ROOT / path[1:]
+                assert asset.is_file(), (live, link)
+                if asset.suffix in ('.css', '.js'):
+                    assert query == 'v=' + hashlib.sha256(asset.read_bytes()).hexdigest()[:12], (live, link)
             for link in re.findall(r'(?:href|src)="([^"]+)"',preview.read_text()):
                 if not link.startswith(('https:', 'mailto:', '#')):
                     assert (preview.parent/link).is_file(), (preview,link)
