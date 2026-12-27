@@ -78,6 +78,9 @@ def verify(app):
                     if app == 'DaySprout':
                         assert html.count('class="stage') == 12 and 'type="range"' in html, source
                     else:
+                        hero, below = html.split('</section>', 1)
+                        assert 'class="scene"' in hero and hero.count('assets/art') == 4, source
+                        assert below.index('class="demo finder"') < below.index('id="tour"'), source
                         assert html.count('aria-controls="place-') == 3, source
             for link in re.findall(r'src="(/[^"]+)"', live.read_text()):
                 assert (ROOT / link[1:]).is_file(), (live, link)

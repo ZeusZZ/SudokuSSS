@@ -83,7 +83,7 @@ def demo_html(slug, assets, copy, strings):
         paths.append(f'<div class="route" id="place-{i}"{hidden}>{steps}</div>')
     return f'''<section id="demo" class="demo finder"><div><h2>{escape(copy["title"])}</h2>
 <div class="outfits">{''.join(buttons)}</div></div>
-<div class="storage" aria-live="polite"><div class="meta">{label('存放位置')}</div>{''.join(paths)}</div></section>'''
+<div class="storage" aria-live="off"><div class="meta">{label('存放位置')}</div>{''.join(paths)}</div></section>'''
 
 
 def page_html(slug, code, c, config, page, strings):
@@ -122,15 +122,11 @@ def page_html(slug, code, c, config, page, strings):
         if config['appId']:
             download = f'<a href="https://apps.apple.com/app/id{int(config["appId"])}">App Store ↗</a>'
         demo = demo_html(slug, assets, c["demo"], strings)
-        if slug == 'foldnest':
-            visual, below = demo, ''
-        else:
-            visual, below = '<div class="scene" aria-hidden="true">' + ''.join(art) + '</div>', demo
         main = f'''<main><section class="hero"><div><div class="meta">iPhone &amp; iPad · iOS 17+</div>
 <h1>{escape(c["hero"])}</h1><p>{escape(c["intro"])}</p>
 <div class="links">{download}<a href="#demo">{escape(c["subtitle"])} ↓</a><a href="{home}/support">{t["support"]} ↗</a></div></div>
-{visual}</section>
-{below}
+<div class="scene" aria-hidden="true">{"".join(art)}</div></section>
+{demo}
 <section id="tour"><h2>{escape(c["subtitle"])}</h2><div class="features">{cards}</div></section>
 </main><script defer src="{assets}/demo.js"></script>'''
     return f'''<!doctype html>
