@@ -60,7 +60,9 @@ def verify(app):
             assert info['NSCameraUsageDescription']
         entry = json.loads((store/f'metadata/{code}.json').read_text())
         expected = ('日芽' if app=='DaySprout' else '衣格') if lang.startswith('zh') else app
-        assert info['CFBundleDisplayName'] == entry['appInfo']['name'] == expected
+        assert info['CFBundleDisplayName'] == expected
+        title = entry['appInfo']['name']
+        assert title.startswith(expected) and 2 <= len(title) <= 30, (app, lang, title)
         assert data['日芽' if app=='DaySprout' else '衣格'] == expected
         for item, page in zip([entry['version']['marketingUrl'],entry['version']['supportUrl'],
                                entry['appInfo']['privacyPolicyUrl'],entry['termsUrl']], PAGES):

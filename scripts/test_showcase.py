@@ -10,6 +10,20 @@ from showcase import build
 
 
 class ProductWebsiteTest(unittest.TestCase):
+    def test_store_copy_survives_website_changes(self):
+        site = dict(name='DaySprout', subtitle='Website', keywords='calendar', intro='Start here',
+                    features=[['title', 'body']] * 4, data='Data')
+        entry = build.listing('DaySprout', 'en-US', site)
+        entry['appInfo'].update(name='DaySprout - Countdown Widgets', subtitle='Birthday reminders')
+        entry['version'].update(description='Store description', keywords='travel,exam',
+                                promotionalText='Store promotion', whatsNew='Release notes')
+        refreshed = build.listing('DaySprout', 'en-US', dict(site, intro='New intro'), entry)
+        self.assertEqual(refreshed, entry)
+        self.assertEqual(refreshed['subscriptions']['group'], 'DaySprout Pro')
+        entry['version']['keywords'] = '日' * 34
+        with self.assertRaises(ValueError):
+            build.listing('DaySprout', 'en-US', site, entry)
+
     def test_keep_release_settings_on_refresh(self):
         with TemporaryDirectory() as tmp:
             file = Path(tmp) / 'release.json'

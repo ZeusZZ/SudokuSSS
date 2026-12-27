@@ -142,21 +142,31 @@ def page_html(slug, code, c, config, page, strings):
 '''
 
 
-def listing(app, code, c):
+def listing(app, code, c, saved=None):
     lang, t = language(code), LANGS[code]
     home = ORIGIN + route(app.lower(), code)
-    name, subtitle = c['name'], c['subtitle']
-    description = '\n\n'.join([c['intro'], *[h+'\n'+p for h, p in c['features']], c['data'],
-                                'iOS 17+ · iPadOS 17+', t['terms']+'  '+home+'/terms',
-                                t['privacy']+'  '+home+'/privacy'])
-    if (max(len(name), len(subtitle)) > 30 or len(c['keywords'].encode()) > 100
-            or len(c['intro']) > 170 or len(description) > 4000 or len(c['features']) != 4):
+    # Use the website only to seed a new locale. Store copy is edited in AppStore/metadata.
+    if saved is None:
+        name, subtitle = c['name'], c['subtitle']
+        promo, keywords, whats_new = c['intro'], c['keywords'], ''
+        description = '\n\n'.join([promo, *[h+'\n'+p for h, p in c['features']], c['data'],
+                                    'iOS 17+ · iPadOS 17+', t['terms']+'  '+home+'/terms',
+                                    t['privacy']+'  '+home+'/privacy'])
+    else:
+        if saved['locale'] != code:
+            raise ValueError(f'Unexpected store locale for {app} {code}')
+        info, version = saved['appInfo'], saved['version']
+        name, subtitle = info['name'], info['subtitle']
+        promo, keywords = version['promotionalText'], version['keywords']
+        description, whats_new = version['description'], version.get('whatsNew', '')
+    if (not 2 <= len(name) <= 30 or not 1 <= len(subtitle) <= 30 or not 1 <= len(keywords.encode()) <= 100
+            or not 1 <= len(promo) <= 170 or not 1 <= len(description) <= 4000 or len(c['features']) != 4):
         raise ValueError(f'{app} {code} listing length')
-    group = name + ' Pro'
+    group = c['name'] + ' Pro'
     return dict(language=lang, locale=code,
                 appInfo=dict(name=name, subtitle=subtitle, privacyPolicyUrl=home+'/privacy'),
-                version=dict(description=description, keywords=c['keywords'], promotionalText=c['intro'],
-                             whatsNew='', supportUrl=home+'/support', marketingUrl=home),
+                version=dict(description=description, keywords=keywords, promotionalText=promo,
+                             whatsNew=whats_new, supportUrl=home+'/support', marketingUrl=home),
                 termsUrl=home+'/terms', subscriptions=dict(group=group,
                     weekly=dict(name=group, description=t['weekly']),
                     yearly=dict(name=group, description=t['yearly'])), art=c['features'])
@@ -201,8 +211,10 @@ def build(app, site_only=False):
         if c['name'] != settings['APP_DISPLAY_NAME_ZH' if code.startswith('zh') else 'APP_DISPLAY_NAME']:
             raise ValueError(f'Unexpected name in {app} {code}')
         if not site_only:
-            entry = records[code] = listing(app, code, c)
-            write(store/f'metadata/{code}.json', entry)
+            metadata = store/f'metadata/{code}.json'
+            saved = json.loads(metadata.read_text()) if metadata.exists() else None
+            entry = records[code] = listing(app, code, c, saved)
+            write(metadata, entry)
             fields = {**entry['appInfo'], **entry['version'], 'termsUrl':entry['termsUrl']}
             write(store/f'reference/{code}/listing.txt','\n\n'.join(k+'\n'+v for k,v in fields.items() if v)+'\n')
         strings = translations(repo, code)
