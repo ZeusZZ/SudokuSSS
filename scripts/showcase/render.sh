@@ -10,6 +10,10 @@ case "$PWD" in
 esac
 swiftc -D SHOWCASE -module-cache-path .build/modules "${files[@]}" website/Showcase.swift "$here/Render.swift" -o .build/render
 shift
+if [[ ${1:-} == --demo ]]; then
+    PREVIEW_LANGUAGE=en .build/render --demo
+    exit
+fi
 if [ "$#" -eq 0 ]; then set -- website/content/*.json; fi
 for file in "$@"; do
     locale=$(basename "$file" .json)

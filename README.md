@@ -89,7 +89,7 @@ python3 scripts/site.py --full
 
 ## 日芽与衣格 · 2026-12-26
 
-主站新增 DaySprout 和 FoldNest，随首页语言进入对应子站。中文显示「日芽」「衣格」，其他语言使用英文名。各子站与 Pane 使用相同的 14 种语言路径，英语使用应用根路径，简体用 zh，繁体用 zh-Hant。每种语言均有首页、support、privacy、terms。下载按钮在配置 App Store ID 后生成。广告和 Firebase 说明来自各应用 website/content 中的 ads 字段。订阅仍为计划功能。
+主站新增 DaySprout 和 FoldNest，随首页语言进入对应子站。中文显示「日芽」「衣格」，其他语言使用英文名。各子站与 Pane 使用相同的 14 种语言路径，英语使用应用根路径，简体用 zh，繁体用 zh-Hant。每种语言均有首页、support、privacy、terms。下载按钮在配置 App Store ID 后生成。订阅和广告仅在隐私政策与使用条款中说明，通用条款在 `scripts/showcase/locales.json` 中维护。首页演示读取各应用 `website/content` 内的 `demo` 文案、应用本地化标签、`website/demo.js` 和 `website/assets/demo-*.png`。插画变更后可先单独运行 `bash scripts/showcase/render.sh ../DaySprout --demo` 或 `bash scripts/showcase/render.sh ../FoldNest --demo` 重绘素材，再按下方步骤构建站点。
 
 ### 只更新日芽和衣格的网站
 

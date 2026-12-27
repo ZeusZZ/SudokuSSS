@@ -22,6 +22,13 @@ import AppKit
 
     @MainActor static func main() throws {
         let locale = CommandLine.arguments[1]
+        if locale == "--demo" || locale == "en-US" {
+            for (i, name) in App.demoNames.enumerated() {
+                let view = App.demo(i).frame(width: 180, height: 180)
+                try write(raster(view, scale: 3), "website/assets/demo-\(name).png")
+            }
+            if locale == "--demo" { return }
+        }
         let icon=Image(nsImage:NSImage(contentsOfFile:"App/Assets.xcassets/AppIcon.appiconset/"+App.icon)!)
             .resizable().clipShape(RoundedRectangle(cornerRadius:25))
         if locale == "en-US" {

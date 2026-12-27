@@ -7,10 +7,12 @@
     "plans": "Subscriptions and ads",
     "weekly": "Weekly subscription",
     "yearly": "Yearly subscription",
-    "ads": "This build has no ads or paid plans. A future version may show ads and offer an optional subscription. Before ads go live, we’ll list the providers, the data they use and your choices here.",
     "renew": "For an auto-renewing plan, check the price, benefits and billing period on the App Store purchase sheet. Apple bills your account until you cancel. Manage renewal in Settings → your name → Subscriptions.",
     "use": "Use the app for your own records. Only add content you have permission to use. Keep a separate copy of important information.",
-    "help": "For help, email your device model, system version and the steps to reproduce the issue. Leave out private content. We use your email and the details you send to answer your request."
+    "help": "For help, email your device model, system version and the steps to reproduce the issue. Leave out private content. We use your email and the details you send to answer your request.",
+    "privacyPlans": "If you subscribe, Apple handles payment. We verify your subscription without receiving full payment details. Advertising and analytics providers may process your IP address, device identifiers, usage and diagnostics to serve and measure ads, prevent fraud and improve reliability. Where available, you can change your ad privacy choices in Settings.",
+    "rewardTerms": "Some versions may offer ads or optional subscriptions. Rewarded ads are voluntary. Complete the ad to receive the reward shown in the app. Rewards have no cash value.",
+    "manage": "Manage subscriptions"
   },
   "zh-Hans": {
     "label": "简体中文",
@@ -20,10 +22,12 @@
     "plans": "订阅与广告",
     "weekly": "每周订阅",
     "yearly": "每年订阅",
-    "ads": "当前版本没有广告或付费订阅。后续版本可能加入广告与可选订阅。接入广告前，我们会在这里说明服务商、使用的数据以及你可以做的选择。",
     "renew": "如推出自动续订，价格、权益和周期以 App Store 购买确认页为准。Apple 会向你的账户按期扣款，直至取消。可在「设置 → 你的姓名 → 订阅」管理续订。",
     "use": "本应用供个人记录使用。请仅添加有权使用的内容，并为重要资料另存副本。",
-    "help": "如需帮助，请发邮件说明设备型号、系统版本和复现步骤，避免附带私人内容。我们使用邮件地址和你提供的信息来回复请求。"
+    "help": "如需帮助，请发邮件说明设备型号、系统版本和复现步骤，避免附带私人内容。我们使用邮件地址和你提供的信息来回复请求。",
+    "privacyPlans": "如有订阅，Apple 处理付款，我们只核验订阅状态，不会收到完整的支付信息。广告与分析服务可能处理 IP 地址、设备标识、使用情况和诊断数据，用于投放和衡量广告、防范欺诈及改善稳定性。适用时，可在应用设置中更改广告隐私选择。",
+    "rewardTerms": "部分版本可能提供广告或可选订阅。激励广告由你选择观看，完成后按界面说明发放奖励，奖励不可兑换现金。",
+    "manage": "管理订阅"
   },
   "zh-Hant": {
     "label": "繁體中文",
@@ -33,10 +37,12 @@
     "plans": "訂閱與廣告",
     "weekly": "每週訂閱",
     "yearly": "每年訂閱",
-    "ads": "目前版本沒有廣告或付費訂閱。後續版本可能加入廣告與自選訂閱。啟用廣告前，我們會在這裡說明服務商、使用的資料及你的選擇。",
     "renew": "若推出自動續訂，價格、權益與週期以 App Store 購買確認頁為準。Apple 會定期向你的帳號收費，直到你取消。請到「設定 → 你的姓名 → 訂閱項目」管理續訂。",
     "use": "本 App 供個人記錄使用。請只加入有權使用的內容，並另外備份重要資料。",
-    "help": "需要協助時，請來信告知裝置型號、系統版本和重現問題的步驟，避免附上私人內容。我們使用你的電子郵件地址與所提供的資訊來回覆。"
+    "help": "需要協助時，請來信告知裝置型號、系統版本和重現問題的步驟，避免附上私人內容。我們使用你的電子郵件地址與所提供的資訊來回覆。",
+    "privacyPlans": "如有訂閱，Apple 會處理付款，我們只驗證訂閱狀態，不會收到完整的付款資料。廣告與分析服務可能處理 IP 位址、裝置識別碼、使用情形與診斷資料，以投放及評估廣告、防範詐欺和改善穩定性。適用時，可在 App 設定中調整廣告隱私選項。",
+    "rewardTerms": "部分版本可能提供廣告或選用訂閱。你可自行選擇觀看獎勵廣告，完成後依畫面說明獲得獎勵，獎勵不可兌換現金。",
+    "manage": "管理訂閱"
   },
   "ja": {
     "label": "日本語",
@@ -46,10 +52,12 @@
     "plans": "サブスクリプションと広告",
     "weekly": "週額プラン",
     "yearly": "年額プラン",
-    "ads": "現バージョンには広告も有料プランもありません。今後、広告や任意のサブスクリプションを導入する場合があります。広告配信前に、提供元、使用するデータ、選択肢をここに掲載します。",
     "renew": "自動更新プランの料金、特典、期間は App Store の購入確認画面でご確認ください。解約するまで Apple が定期的に請求します。「設定 → 自分の名前 → サブスクリプション」で管理できます。",
     "use": "個人の記録用です。使用する権利のある内容のみを登録し、大切な情報は別に保管してください。",
-    "help": "お問い合わせには機種、OS のバージョン、再現手順を記載し、私的な内容は除いてください。メールアドレスといただいた情報は回答に使用します。"
+    "help": "お問い合わせには機種、OS のバージョン、再現手順を記載し、私的な内容は除いてください。メールアドレスといただいた情報は回答に使用します。",
+    "privacyPlans": "購読時の決済は Apple が行います。当社は契約状況を確認し、決済情報の全内容を受け取ることはありません。広告・分析サービスは、広告の配信と効果測定、不正防止、安定性の向上のため、IP アドレス、端末識別子、利用状況、診断データを処理する場合があります。対応している場合、広告のプライバシー設定をアプリ内で変更できます。",
+    "rewardTerms": "一部のバージョンでは広告や任意のサブスクリプションを提供する場合があります。リワード広告の視聴は任意です。最後まで視聴すると表示された特典を受け取れます。特典の換金はできません。",
+    "manage": "サブスクリプションの管理"
   },
   "ko": {
     "label": "한국어",
@@ -59,10 +67,12 @@
     "plans": "구독 및 광고",
     "weekly": "주간 구독",
     "yearly": "연간 구독",
-    "ads": "현재 버전에는 광고나 유료 구독이 없습니다. 추후 광고와 선택형 구독이 추가될 수 있습니다. 광고 도입 전에 제공업체, 사용 데이터 및 선택 사항을 여기에 안내합니다.",
     "renew": "자동 갱신 구독은 App Store 구매 화면에서 가격, 혜택 및 기간을 확인하세요. 취소할 때까지 Apple에서 정기적으로 청구합니다. 설정 → 사용자 이름 → 구독에서 관리하세요.",
     "use": "개인 기록용 앱입니다. 사용 권한이 있는 콘텐츠만 추가하고 중요한 정보는 따로 보관하세요.",
-    "help": "문의 시 기기 모델, 운영체제 버전 및 문제 재현 순서를 이메일로 보내 주세요. 사적인 내용은 제외하세요. 이메일 주소와 보내 주신 정보는 답변에 사용합니다."
+    "help": "문의 시 기기 모델, 운영체제 버전 및 문제 재현 순서를 이메일로 보내 주세요. 사적인 내용은 제외하세요. 이메일 주소와 보내 주신 정보는 답변에 사용합니다.",
+    "privacyPlans": "구독 결제는 Apple에서 처리합니다. 전체 결제 정보는 전달받지 않고 구독 상태만 확인합니다. 광고 및 분석 서비스는 광고 게재와 효과 측정, 부정 사용 방지, 안정성 개선을 위해 IP 주소, 기기 식별자, 사용 및 진단 데이터를 처리할 수 있습니다. 제공되는 경우 앱 설정에서 광고 개인정보 보호 옵션을 변경할 수 있습니다.",
+    "rewardTerms": "일부 버전에는 광고 또는 선택적 구독이 포함될 수 있습니다. 보상형 광고 시청은 선택 사항입니다. 끝까지 시청하면 안내된 보상이 지급되며 현금으로 교환할 수 없습니다.",
+    "manage": "구독 관리"
   },
   "fr-FR": {
     "label": "Français",
@@ -72,10 +82,12 @@
     "plans": "Abonnements et publicité",
     "weekly": "Abonnement hebdomadaire",
     "yearly": "Abonnement annuel",
-    "ads": "Cette version ne contient ni publicité ni abonnement payant. Des annonces et un abonnement facultatif sont envisagés. Avant toute diffusion, nous préciserons ici les prestataires, les données utilisées et vos choix.",
     "renew": "Pour un abonnement renouvelable, vérifiez le tarif, les avantages et la durée sur la fiche d’achat de l’App Store. Apple facture chaque période jusqu’à résiliation dans Réglages → votre nom → Abonnements.",
     "use": "L’app est destinée à vos notes personnelles. Ajoutez uniquement du contenu que vous avez le droit d’utiliser. Gardez une copie des informations importantes.",
-    "help": "Écrivez-nous en indiquant le modèle, la version du système et les étapes pour reproduire le problème. Évitez tout contenu privé. Votre adresse et vos indications servent à vous répondre."
+    "help": "Écrivez-nous en indiquant le modèle, la version du système et les étapes pour reproduire le problème. Évitez tout contenu privé. Votre adresse et vos indications servent à vous répondre.",
+    "privacyPlans": "En cas d’abonnement, Apple traite le paiement. Nous vérifions l’abonnement sans recevoir vos coordonnées de paiement complètes. Les services publicitaires et d’analyse peuvent traiter l’adresse IP, les identifiants de l’appareil, les données d’usage et de diagnostic pour diffuser et mesurer les annonces, prévenir la fraude et améliorer la stabilité. Les choix de confidentialité publicitaire sont modifiables dans les réglages, si disponibles.",
+    "rewardTerms": "Certaines versions peuvent proposer des annonces ou des abonnements facultatifs. Vous êtes libre de regarder les annonces avec récompense. Une fois l’annonce terminée, vous recevez la récompense indiquée, sans valeur monétaire.",
+    "manage": "Gérer les abonnements"
   },
   "de-DE": {
     "label": "Deutsch",
@@ -85,10 +97,12 @@
     "plans": "Abos und Werbung",
     "weekly": "Wochenabo",
     "yearly": "Jahresabo",
-    "ads": "Diese Version enthält weder Werbung noch kostenpflichtige Abos. Anzeigen und ein optionales Abo sind geplant. Vor dem Start nennen wir hier die Anbieter, die verwendeten Daten und Ihre Wahlmöglichkeiten.",
     "renew": "Preis, Leistungen und Laufzeit eines sich verlängernden Abos stehen im Kaufdialog des App Store. Apple rechnet regelmäßig ab, bis Sie unter Einstellungen → Ihr Name → Abonnements kündigen.",
     "use": "Die App dient persönlichen Aufzeichnungen. Fügen Sie nur Inhalte hinzu, die Sie verwenden dürfen. Bewahren Sie wichtige Daten zusätzlich separat auf.",
-    "help": "Mailen Sie uns Gerätemodell, Systemversion und Schritte zum Nachstellen des Problems ohne private Inhalte. Ihre Adresse und Angaben dienen der Beantwortung Ihrer Anfrage."
+    "help": "Mailen Sie uns Gerätemodell, Systemversion und Schritte zum Nachstellen des Problems ohne private Inhalte. Ihre Adresse und Angaben dienen der Beantwortung Ihrer Anfrage.",
+    "privacyPlans": "Bei einem Abo wickelt Apple die Zahlung ab. Wir prüfen den Abostatus und erhalten keine vollständigen Zahlungsdaten. Werbe- und Analysedienste können IP-Adresse, Gerätekennungen, Nutzungs- und Diagnosedaten für Werbung, Erfolgsmessung, Betrugsschutz und Stabilität verarbeiten. Die Werbeoptionen lassen sich, sofern verfügbar, in den Einstellungen ändern.",
+    "rewardTerms": "Manche Versionen bieten Werbung oder optionale Abos an. Videos mit Prämie sind freiwillig. Nach vollständiger Wiedergabe erhalten Sie die angezeigte Prämie. Eine Barauszahlung ist ausgeschlossen.",
+    "manage": "Abos verwalten"
   },
   "es-ES": {
     "label": "Español",
@@ -98,10 +112,12 @@
     "plans": "Suscripciones y publicidad",
     "weekly": "Suscripción semanal",
     "yearly": "Suscripción anual",
-    "ads": "Esta versión no incluye anuncios ni planes de pago. En el futuro podría ofrecer publicidad y una suscripción opcional. Antes de activar los anuncios detallaremos proveedores, datos y opciones.",
     "renew": "Consulta precio, ventajas y periodo del plan renovable en la compra del App Store. Apple cobra cada periodo hasta que canceles en Ajustes → tu nombre → Suscripciones.",
     "use": "Uso personal. Añade solo contenido que tengas derecho a usar. Guarda una copia de los datos importantes.",
-    "help": "Escribe con el modelo, versión del sistema y pasos para reproducir el problema. Omite datos privados. Usamos tu correo y esos detalles para responder."
+    "help": "Escribe con el modelo, versión del sistema y pasos para reproducir el problema. Omite datos privados. Usamos tu correo y esos detalles para responder.",
+    "privacyPlans": "Si te suscribes, Apple gestiona el pago. Verificamos la suscripción sin recibir los datos de pago completos. Los servicios de publicidad y análisis pueden tratar la dirección IP, identificadores del dispositivo, datos de uso y diagnósticos para mostrar y medir anuncios, prevenir fraudes y mejorar la estabilidad. Puedes cambiar las opciones de privacidad de anuncios en Ajustes cuando estén disponibles.",
+    "rewardTerms": "Algunas versiones pueden incluir anuncios o suscripciones opcionales. Ver anuncios con recompensa es voluntario. Al completarlos obtienes la recompensa indicada, que no se puede canjear por dinero.",
+    "manage": "Gestionar suscripciones"
   },
   "it": {
     "label": "Italiano",
@@ -111,10 +127,12 @@
     "plans": "Abbonamenti e pubblicità",
     "weekly": "Abbonamento settimanale",
     "yearly": "Abbonamento annuale",
-    "ads": "Questa versione non ha pubblicità né abbonamenti a pagamento. In futuro potrebbero esserci annunci e un abbonamento facoltativo. Prima degli annunci indicheremo fornitori, dati e scelte disponibili.",
     "renew": "Per i piani rinnovabili verifica prezzo, vantaggi e durata nell’App Store. Apple addebita ogni periodo fino all’annullamento da Impostazioni → il tuo nome → Abbonamenti.",
     "use": "Uso personale. Aggiungi solo contenuti che puoi usare legittimamente e conserva una copia delle informazioni importanti.",
-    "help": "Scrivici indicando modello, versione del sistema e passaggi per riprodurre il problema. Evita dati privati. Usiamo indirizzo e dettagli per risponderti."
+    "help": "Scrivici indicando modello, versione del sistema e passaggi per riprodurre il problema. Evita dati privati. Usiamo indirizzo e dettagli per risponderti.",
+    "privacyPlans": "Se ti abboni, Apple gestisce il pagamento. Verifichiamo lo stato dell’abbonamento senza ricevere i dati di pagamento completi. I servizi pubblicitari e di analisi possono trattare indirizzo IP, identificatori del dispositivo, dati di utilizzo e diagnostica per mostrare e misurare gli annunci, prevenire frodi e migliorare la stabilità. Puoi modificare le preferenze pubblicitarie nelle impostazioni, ove disponibili.",
+    "rewardTerms": "Alcune versioni possono includere annunci o abbonamenti facoltativi. Guardare gli annunci con premio è una tua scelta. Al termine ricevi il premio indicato, non convertibile in denaro.",
+    "manage": "Gestisci abbonamenti"
   },
   "pt-BR": {
     "label": "Português",
@@ -124,10 +142,12 @@
     "plans": "Assinaturas e anúncios",
     "weekly": "Assinatura semanal",
     "yearly": "Assinatura anual",
-    "ads": "Esta versão não tem anúncios nem planos pagos. Poderemos oferecer anúncios e uma assinatura opcional. Antes de ativar anúncios, informaremos fornecedores, dados usados e opções.",
     "renew": "Confira preço, benefícios e período do plano renovável na compra da App Store. A Apple cobra a cada período até o cancelamento em Ajustes → seu nome → Assinaturas.",
     "use": "Uso pessoal. Adicione apenas conteúdo que você tem direito de usar. Guarde uma cópia dos dados importantes.",
-    "help": "Envie modelo, versão do sistema e passos para reproduzir o problema, sem conteúdo privado. Usamos seu e-mail e as informações para responder."
+    "help": "Envie modelo, versão do sistema e passos para reproduzir o problema, sem conteúdo privado. Usamos seu e-mail e as informações para responder.",
+    "privacyPlans": "Se você assinar, a Apple processará o pagamento. Verificamos a assinatura sem receber os dados completos de pagamento. Serviços de publicidade e análise podem processar endereço IP, identificadores do dispositivo, uso e diagnósticos para exibir e medir anúncios, prevenir fraudes e melhorar a estabilidade. Quando disponíveis, as opções de privacidade dos anúncios ficam nos Ajustes.",
+    "rewardTerms": "Algumas versões podem oferecer anúncios ou assinaturas opcionais. Assistir a anúncios premiados é uma escolha sua. Ao assistir até o fim, você recebe a recompensa indicada, que não pode ser convertida em dinheiro.",
+    "manage": "Gerenciar assinaturas"
   },
   "nl-NL": {
     "label": "Nederlands",
@@ -137,10 +157,12 @@
     "plans": "Abonnementen en advertenties",
     "weekly": "Weekabonnement",
     "yearly": "Jaarabonnement",
-    "ads": "Deze versie heeft geen advertenties of betaalde abonnementen. Later kunnen advertenties en een optioneel abonnement volgen. Vooraf vermelden we hier aanbieders, gegevensgebruik en keuzes.",
     "renew": "Bekijk prijs, voordelen en looptijd van een doorlopend abonnement bij aankoop in de App Store. Apple brengt kosten in rekening tot opzegging onder Instellingen → je naam → Abonnementen.",
     "use": "Voor eigen gebruik. Voeg alleen inhoud toe die je mag gebruiken en bewaar belangrijke gegevens apart.",
-    "help": "Mail je model, systeemversie en stappen om het probleem te herhalen. Laat privégegevens weg. We gebruiken je adres en informatie om je te antwoorden."
+    "help": "Mail je model, systeemversie en stappen om het probleem te herhalen. Laat privégegevens weg. We gebruiken je adres en informatie om je te antwoorden.",
+    "privacyPlans": "Bij een abonnement verwerkt Apple de betaling. We controleren de abonnementsstatus zonder volledige betaalgegevens te ontvangen. Advertentie- en analysediensten kunnen IP-adressen, apparaat-ID’s, gebruiksgegevens en diagnostische gegevens verwerken om advertenties te tonen en te meten, fraude te voorkomen en de stabiliteit te verbeteren. Waar beschikbaar kun je je advertentievoorkeuren in de instellingen wijzigen.",
+    "rewardTerms": "Sommige versies bieden advertenties of optionele abonnementen. Advertenties met beloning zijn vrijwillig. Na het volledig bekijken ontvang je de getoonde beloning. Deze is niet inwisselbaar voor geld.",
+    "manage": "Abonnementen beheren"
   },
   "ru": {
     "label": "Русский",
@@ -150,10 +172,12 @@
     "plans": "Подписки и реклама",
     "weekly": "Подписка на неделю",
     "yearly": "Подписка на год",
-    "ads": "В этой версии нет рекламы и платных подписок. В будущем возможны реклама и подписка по желанию. До запуска рекламы мы опишем здесь поставщиков, используемые данные и доступные настройки.",
     "renew": "Цена, условия и период продлеваемой подписки указаны при покупке в App Store. Apple списывает плату до отмены в разделе «Настройки → ваше имя → Подписки».",
     "use": "Для личных записей. Добавляйте материалы, которые вправе использовать. Делайте копии важных данных.",
-    "help": "Напишите модель устройства, версию системы и действия для повторения проблемы. Не включайте личные материалы. Адрес и сведения используем для ответа."
+    "help": "Напишите модель устройства, версию системы и действия для повторения проблемы. Не включайте личные материалы. Адрес и сведения используем для ответа.",
+    "privacyPlans": "Оплату подписки обрабатывает Apple. Мы проверяем статус подписки и не получаем полные платёжные данные. Сервисы рекламы и аналитики могут обрабатывать IP-адрес, идентификаторы устройства, данные об использовании и диагностике для показа и оценки рекламы, защиты от мошенничества и повышения стабильности. Параметры конфиденциальности рекламы можно изменить в настройках приложения, если они доступны.",
+    "rewardTerms": "Некоторые версии могут содержать рекламу или предлагать подписку по желанию. Просмотр рекламы за вознаграждение добровольный. После полного просмотра вы получите указанную награду. Обменять её на деньги нельзя.",
+    "manage": "Управление подписками"
   },
   "vi": {
     "label": "Tiếng Việt",
@@ -163,10 +187,12 @@
     "plans": "Đăng ký và quảng cáo",
     "weekly": "Gói tuần",
     "yearly": "Gói năm",
-    "ads": "Bản này chưa có quảng cáo hay gói trả phí. Sau này có thể thêm quảng cáo và gói tùy chọn. Trước khi bật quảng cáo, chúng tôi sẽ nêu nhà cung cấp, dữ liệu và lựa chọn của bạn.",
     "renew": "Xem giá, quyền lợi và chu kỳ gói tự gia hạn trên màn hình mua của App Store. Apple thu phí đến khi bạn hủy trong Cài đặt → tên bạn → Đăng ký.",
     "use": "Dùng cho ghi chép cá nhân. Chỉ thêm nội dung bạn có quyền sử dụng. Sao lưu riêng thông tin quan trọng.",
-    "help": "Hãy gửi mẫu máy, phiên bản hệ thống và các bước gây lỗi. Tránh gửi nội dung riêng tư. Chúng tôi dùng email và thông tin này để trả lời."
+    "help": "Hãy gửi mẫu máy, phiên bản hệ thống và các bước gây lỗi. Tránh gửi nội dung riêng tư. Chúng tôi dùng email và thông tin này để trả lời.",
+    "privacyPlans": "Nếu bạn đăng ký, Apple xử lý thanh toán. Chúng tôi kiểm tra trạng thái đăng ký mà không nhận đầy đủ thông tin thanh toán. Dịch vụ quảng cáo và phân tích có thể xử lý địa chỉ IP, mã thiết bị, dữ liệu sử dụng và chẩn đoán để phân phối và đo lường quảng cáo, ngăn gian lận và cải thiện độ ổn định. Bạn có thể đổi tùy chọn riêng tư quảng cáo trong phần cài đặt nếu có.",
+    "rewardTerms": "Một số phiên bản có thể có quảng cáo hoặc gói đăng ký tùy chọn. Bạn tự quyết định có xem quảng cáo nhận thưởng hay không. Xem hết để nhận phần thưởng được hiển thị. Không thể đổi thưởng lấy tiền mặt.",
+    "manage": "Quản lý đăng ký"
   },
   "th": {
     "label": "ไทย",
@@ -176,9 +202,11 @@
     "plans": "การสมัครและโฆษณา",
     "weekly": "สมาชิกรายสัปดาห์",
     "yearly": "สมาชิกรายปี",
-    "ads": "รุ่นนี้ยังไม่มีโฆษณาหรือสมาชิกแบบชำระเงิน อนาคตอาจมีโฆษณาและการสมัครตามสมัครใจ ก่อนเปิดโฆษณาเราจะระบุผู้ให้บริการ ข้อมูลที่ใช้ และทางเลือกที่นี่",
     "renew": "ดูราคา สิทธิ์ และรอบต่ออายุอัตโนมัติที่หน้าซื้อของ App Store โดย Apple จะเรียกเก็บจนกว่าจะยกเลิกที่การตั้งค่า → ชื่อของคุณ → การสมัครรับ",
     "use": "ใช้บันทึกส่วนตัว เพิ่มเฉพาะเนื้อหาที่คุณมีสิทธิ์ใช้และสำรองข้อมูลสำคัญแยกไว้",
-    "help": "ส่งรุ่นอุปกรณ์ รุ่นระบบ และขั้นตอนที่ทำให้เกิดปัญหาโดยไม่ใส่เนื้อหาส่วนตัว เราใช้อีเมลและรายละเอียดเพื่อตอบคุณ"
+    "help": "ส่งรุ่นอุปกรณ์ รุ่นระบบ และขั้นตอนที่ทำให้เกิดปัญหาโดยไม่ใส่เนื้อหาส่วนตัว เราใช้อีเมลและรายละเอียดเพื่อตอบคุณ",
+    "privacyPlans": "หากสมัครสมาชิก Apple จะจัดการการชำระเงิน เราตรวจสอบสถานะสมาชิกโดยไม่ได้รับรายละเอียดการชำระเงินทั้งหมด บริการโฆษณาและการวิเคราะห์อาจใช้ที่อยู่ IP ตัวระบุอุปกรณ์ ข้อมูลการใช้งานและการวินิจฉัยเพื่อแสดงและวัดผลโฆษณา ป้องกันการฉ้อโกง และปรับปรุงเสถียรภาพ คุณปรับตัวเลือกความเป็นส่วนตัวของโฆษณาได้ในการตั้งค่าเมื่อมีให้บริการ",
+    "rewardTerms": "บางเวอร์ชันอาจมีโฆษณาหรือเสนอแผนสมาชิกแบบเลือกได้ คุณเลือกดูโฆษณาเพื่อรับรางวัลได้ตามสมัครใจ เมื่อดูจบจะได้รับรางวัลตามที่ระบุและไม่สามารถแลกเป็นเงินสดได้",
+    "manage": "จัดการการสมัครสมาชิก"
   }
 }

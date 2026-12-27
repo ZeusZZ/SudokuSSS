@@ -4,7 +4,8 @@ import re
 import struct
 import subprocess
 from pathlib import Path
-from build import LANGS, PAGES, checkout, language, route
+from html import escape
+from build import ROOT, LANGS, PAGES, checkout, language, route
 
 
 def dimensions(path):
@@ -34,6 +35,7 @@ def strings(path):
 def verify(app):
     repo = checkout(app, app.upper() + '_SOURCE', 'website/config.json')
     store = repo/'AppStore'
+    config = json.loads((repo/'website/config.json').read_text())
     lang_root = repo/'Localization'
     assert {p.stem for p in lang_root.glob('*.lproj')} == {language(k) for k in LANGS}
     assert {p.stem for p in (store/'metadata').glob('*.json')} == set(LANGS)
@@ -63,6 +65,22 @@ def verify(app):
                                entry['appInfo']['privacyPolicyUrl'],entry['termsUrl']], PAGES):
             assert item == 'https://zzdd.site' + route(app.lower(), code, page)
             preview = repo/'website/preview'/Path(route(app.lower(),code,page)[1:]).relative_to(app.lower())/'index.html'
+            live = ROOT / route(app.lower(), code, page)[1:] / 'index.html'
+            for source in (preview, live):
+                html = source.read_text()
+                assert not re.search('Firebase|AdMob', html), source
+                for key, pages in [('privacyPlans', ['privacy']), ('rewardTerms', ['terms']), ('renew', ['terms'])]:
+                    assert (escape(LANGS[code][key]) in html) == (page in pages), (source, key)
+                assert ('demo.js' in html) == (not page), source
+                if not page:
+                    if config['appId']:
+                        assert 'https://apps.apple.com/app/id' + str(config['appId']) in html, source
+                    if app == 'DaySprout':
+                        assert html.count('class="stage') == 12 and 'type="range"' in html, source
+                    else:
+                        assert html.count('aria-controls="place-') == 3, source
+            for link in re.findall(r'src="(/[^"]+)"', live.read_text()):
+                assert (ROOT / link[1:]).is_file(), (live, link)
             for link in re.findall(r'(?:href|src)="([^"]+)"',preview.read_text()):
                 if not link.startswith(('https:', 'mailto:', '#')):
                     assert (preview.parent/link).is_file(), (preview,link)

@@ -141,6 +141,10 @@ def verify(docstore, retired):
                 slug + ' 路由不完整')
         for asset in ('site.css', 'icon.png', 'art0.png', 'art1.png', 'art2.png', 'art3.png'):
             pages['/' + slug + '/assets/' + asset] = slug + '/assets/' + asset
+        # Older rollback snapshots may predate these interactive home pages.
+        home = (WEB / slug / 'index.html').read_text(encoding='utf-8')
+        for src in re.findall(r'src="(/' + slug + r'/assets/demo[-.][^"]+)"', home):
+            pages[src] = src[1:]
     for asset in ('site.css', 'site.js', 'icon.png', 'coast.webp', 'dock.svg'):
         pages['/pane/assets/' + asset] = 'pane/assets/' + asset
     for route, rel in pages.items():

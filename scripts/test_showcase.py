@@ -1,3 +1,5 @@
+from collections import defaultdict
+from html import escape
 import json
 import unittest
 from pathlib import Path
@@ -20,7 +22,7 @@ class ProductWebsiteTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build.save_release(file, dict(defaults, appId='999'))
 
-    def test_site_only_preserves_metadata_and_applies_notice_to_both_outputs(self):
+    def test_site_only_preserves_metadata_and_limits_plans_to_policies(self):
         with TemporaryDirectory() as tmp:
             repo = Path(tmp) / 'DaySprout'
             website = repo / 'website'
@@ -30,15 +32,24 @@ class ProductWebsiteTest(unittest.TestCase):
             (repo / 'App/Assets.xcassets/AppIcon.appiconset/icon.png').touch()
             for i in range(4):
                 (website / f'assets/art{i}.png').touch()
+            (website / 'demo.js').touch()
             (website / 'config.json').write_text(json.dumps(dict(appId='', supportEmail='a@example.org', effectiveDate='2026-12-27')))
             (website / 'content/en-US.json').write_text(json.dumps(dict(name='DaySprout', subtitle='Demo',
-                hero='Hello', intro='Intro', features=[], ads='AdMob & Firebase', tip='Tip', data='Data')))
+                hero='Hello', intro='Intro', features=[], demo=dict(title='Time', body='Demo', note='Note', play='Play', pause='Pause'), tip='Tip', data='Data')))
             (repo / 'AppStore/release.json').write_text('preserved')
             with patch.object(build, 'ROOT', Path(tmp)), patch.object(build, 'checkout', return_value=repo), \
+                    patch.object(build, 'translations', return_value=defaultdict(lambda: 'Label')), \
                     patch.object(build, 'LANGS', {'en-US': build.LANGS['en-US']}):
                 build.build('DaySprout', site_only=True)
             self.assertEqual((repo / 'AppStore/release.json').read_text(), 'preserved')
             self.assertFalse((repo / 'AppStore/metadata').exists())
             for root in [Path(tmp) / 'daysprout', website / 'preview']:
                 for page in build.PAGES:
-                    self.assertIn('AdMob &amp; Firebase', (root / page / 'index.html').read_text())
+                    html = (root / page / 'index.html').read_text()
+                    text = build.LANGS['en-US']
+                    self.assertEqual(escape(text['plans']) in html, page in ('privacy', 'terms'))
+                    self.assertEqual(escape(text['privacyPlans']) in html, page == 'privacy')
+                    self.assertEqual(escape(text['rewardTerms']) in html, page == 'terms')
+                    self.assertEqual(escape(text['renew']) in html, page == 'terms')
+                    self.assertEqual('demo.js' in html, not page)
+                    self.assertEqual(html.count('class="stage'), 0 if page else 12)

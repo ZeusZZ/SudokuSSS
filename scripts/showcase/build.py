@@ -35,7 +35,58 @@ def route(slug, code, page=''):
     return '/' + '/'.join(x for x in (slug, prefix, page) if x)
 
 
-def page_html(slug, code, c, config, page):
+def translations(repo, code):
+    file = repo / 'Localization' / (language(code) + '.lproj') / 'Localizable.strings'
+    return {key: json.loads(value) for key, value in re.findall(
+        r'^"([^"]+)"\s*=\s*(".*");$', file.read_text(), re.M)}
+
+
+def demo_html(slug, assets, copy, strings):
+    def label(key):
+        return escape(strings[key])
+
+    def image(name):
+        return f'<img src="{assets}/demo-{name}.png" width="540" height="540" alt="">'
+
+    def intro():
+        return f'<h2>{escape(copy["title"])}</h2><p>{escape(copy["body"])}</p>'
+
+    if slug == 'daysprout':
+        cards = []
+        for motif, name, states in [('apple', '苹果树', '萌芽 幼苗 舒展 繁茂 开花 结果'),
+                                     ('rabbit', '月光兔', '酣睡 睁眼 抬头 立耳 长大 抱月')]:
+            frames = ''.join(
+                f'<span class="stage{" active" if i == 0 else ""}">{image(f"{motif}-{i}")}<span>{label(key)}</span></span>'
+                for i, key in enumerate(states.split()))
+            cards.append(f'''<figure><div class="widget {motif}">{frames}
+<strong>{label("一起去旅行")}</strong><div class="remaining" hidden></div>
+<time hidden></time></div><figcaption>{label(name)}</figcaption></figure>''')
+        return f'''<section id="demo" class="demo growth">
+<div>{intro()}<p class="note">{escape(copy["note"])}</p></div>
+<div class="simulator" data-today="{label('今天')}" data-unit="{label('天')}">
+<div class="pair">{''.join(cards)}</div>
+<div class="controls" hidden><button type="button" data-play="{escape(copy['play'])}" data-pause="{escape(copy['pause'])}" aria-label="{escape(copy['play'])}"></button>
+<input type="range" min="0" max="100" step="1" value="0" aria-label="{label('成长阶段')}">
+<output aria-live="off">0%</output></div></div></section>'''
+
+    items = [
+        ('coat', '羊毛大衣', [('oak', '我的衣柜')]),
+        ('sweater', '条纹毛衣', [('closet', '客房衣柜'), ('box', '毛衣与围巾')]),
+        ('dress', '吊带连衣裙', [('basket', '度假收纳')]),
+    ]
+    buttons, paths = [], []
+    for i, (art, name, locations) in enumerate(items):
+        buttons.append(f'''<button type="button" aria-pressed="{str(i == 0).lower()}" aria-controls="place-{i}">
+{image(art)}<span>{label(name)}</span></button>''')
+        steps = ''.join(f'<figure>{image(icon)}<figcaption>{label(title)}</figcaption></figure>' for icon, title in locations)
+        hidden = ' hidden' if i else ''
+        paths.append(f'<div class="route" id="place-{i}"{hidden}>{steps}</div>')
+    return f'''<section id="demo" class="demo finder"><div><h2>{escape(copy["title"])}</h2>
+<div class="outfits">{''.join(buttons)}</div></div>
+<div class="storage" aria-live="polite"><div class="meta">{label('存放位置')}</div>{''.join(paths)}</div></section>'''
+
+
+def page_html(slug, code, c, config, page, strings):
     lang, t = language(code), LANGS[code]
     name = escape(c['name'])
     home = route(slug, code)
@@ -50,27 +101,38 @@ def page_html(slug, code, c, config, page):
     alts = ''.join(f'<link rel="alternate" hreflang="{language(k)}" href="{ORIGIN}{route(slug,k,page)}">'
                    for k in LANGS)
     art = [f'<img src="{assets}/art{i}.png" alt="">' for i in range(4)]
-    notice = escape(c['ads'])
-    plans = f'<h2>{t["plans"]}</h2><p>{notice}</p><p>{t["renew"]}</p>'
     if page:
-        contents = {
-            'support': f'<p>{escape(c["tip"])}</p><p>{t["help"]}</p>{contact}',
-            'privacy': f'<p>{escape(c["data"])}</p><p>{t["help"]}</p>{contact}',
-            'terms': f'<p>{t["use"]}</p><p>{escape(c["tip"])}</p>{contact}',
-        }
-        main = f'<main class="prose"><div class="meta">{name} · {config["effectiveDate"]}</div><h1>{t[page]}</h1>{contents[page]}{plans}<p><a href="https://support.apple.com/118428">Apple · {t["support"]}</a></p></main>'
+        heading = f'<h2>{escape(t["plans"])}</h2>'
+        if page == 'privacy':
+            body = (f'<p>{escape(c["data"])}</p>{heading}<p>{escape(t["privacyPlans"])}</p>'
+                    '<p><a href="https://www.apple.com/legal/privacy/">Apple</a> · '
+                    '<a href="https://policies.google.com/privacy">Google</a></p>')
+        elif page == 'terms':
+            body = (f'<p>{escape(t["use"])}</p>{heading}<p>{escape(t["rewardTerms"])}</p>'
+                    f'<p>{escape(t["renew"])}</p><p><a href="https://apps.apple.com/account/subscriptions">'
+                    f'{escape(t["manage"])} ↗</a></p>')
+        else:
+            body = f'<p>{escape(c["tip"])}</p>'
+        main = (f'<main class="prose"><div class="meta">{name} · {config["effectiveDate"]}</div>'
+                f'<h1>{escape(t[page])}</h1>{body}<p>{escape(t["help"])}</p>{contact}</main>')
     else:
         cards = ''.join(f'<article>{art[i]}<div><h3>{escape(h)}</h3><p>{escape(body)}</p></div></article>'
                         for i, (h, body) in enumerate(c['features']))
         download = ''
         if config['appId']:
             download = f'<a href="https://apps.apple.com/app/id{int(config["appId"])}">App Store ↗</a>'
+        demo = demo_html(slug, assets, c["demo"], strings)
+        if slug == 'foldnest':
+            visual, below = demo, ''
+        else:
+            visual, below = '<div class="scene" aria-hidden="true">' + ''.join(art) + '</div>', demo
         main = f'''<main><section class="hero"><div><div class="meta">iPhone &amp; iPad · iOS 17+</div>
 <h1>{escape(c["hero"])}</h1><p>{escape(c["intro"])}</p>
-<div class="links">{download}<a href="#tour">{escape(c["subtitle"])} ↓</a><a href="{home}/support">{t["support"]} ↗</a></div></div>
-<div class="scene" aria-hidden="true">{"".join(art)}</div></section>
+<div class="links">{download}<a href="#demo">{escape(c["subtitle"])} ↓</a><a href="{home}/support">{t["support"]} ↗</a></div></div>
+{visual}</section>
+{below}
 <section id="tour"><h2>{escape(c["subtitle"])}</h2><div class="features">{cards}</div></section>
-<aside>{plans}<a href="{home}/terms">{t["terms"]} →</a></aside></main>'''
+</main><script defer src="{assets}/demo.js"></script>'''
     return f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{escape(c['intro'] if not page else title)}">
@@ -127,6 +189,9 @@ def build(app, site_only=False):
     for folder in [target/'assets', source/'preview/assets']:
         folder.mkdir(exist_ok=True, parents=True)
         shutil.copyfile(HERE/'site.css', folder/'site.css')
+        shutil.copyfile(source/'demo.js', folder/'demo.js')
+        for asset in (source/'assets').glob('demo-*.png'):
+            shutil.copyfile(asset, folder/asset.name)
         icon = next((repo/'App/Assets.xcassets/AppIcon.appiconset').glob('*.png'))
         shutil.copyfile(icon, folder/'icon.png')
         for i in range(4):
@@ -140,8 +205,9 @@ def build(app, site_only=False):
             write(store/f'metadata/{code}.json', entry)
             fields = {**entry['appInfo'], **entry['version'], 'termsUrl':entry['termsUrl']}
             write(store/f'reference/{code}/listing.txt','\n\n'.join(k+'\n'+v for k,v in fields.items() if v)+'\n')
+        strings = translations(repo, code)
         for page in PAGES:
-            html = page_html(slug, code, c, config, page)
+            html = page_html(slug, code, c, config, page, strings)
             path = route(slug, code, page)[1:]
             write(ROOT/path/'index.html', html)
             # An offline copy navigates between files even without a local server.
