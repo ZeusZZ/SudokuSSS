@@ -163,13 +163,14 @@ def listing(app, code, c, saved=None):
             or not 1 <= len(promo) <= 170 or not 1 <= len(description) <= 4000 or len(c['features']) != 4):
         raise ValueError(f'{app} {code} listing length')
     group = c['name'] + ' Pro'
+    subscriptions = saved['subscriptions'] if saved else dict(group=group,
+        weekly=dict(name=group, description=t['weekly']),
+        yearly=dict(name=group, description=t['yearly']))
     return dict(language=lang, locale=code,
                 appInfo=dict(name=name, subtitle=subtitle, privacyPolicyUrl=home+'/privacy'),
                 version=dict(description=description, keywords=keywords, promotionalText=promo,
                              whatsNew=whats_new, supportUrl=home+'/support', marketingUrl=home),
-                termsUrl=home+'/terms', subscriptions=dict(group=group,
-                    weekly=dict(name=group, description=t['weekly']),
-                    yearly=dict(name=group, description=t['yearly'])), art=c['features'])
+                termsUrl=home+'/terms', subscriptions=subscriptions, art=c['features'])
 
 
 def save_release(file, defaults):
@@ -192,6 +193,7 @@ def build(app, site_only=False):
     target = ROOT/slug
     config = json.loads((source/'config.json').read_text())
     settings = dict(re.findall(r'^(\w+) = (.+)$', (repo/'Base.xcconfig').read_text(), re.M))
+    product_ids = {'weekly': settings.get('PRO_WEEK_ID', ''), 'yearly': settings.get('PRO_YEAR_ID', '')}
     records = {}
     for folder in [target/'assets', source/'preview/assets']:
         folder.mkdir(exist_ok=True, parents=True)
@@ -216,6 +218,11 @@ def build(app, site_only=False):
             entry = records[code] = listing(app, code, c, saved)
             write(metadata, entry)
             fields = {**entry['appInfo'], **entry['version'], 'termsUrl':entry['termsUrl']}
+            fields['subscriptions.group'] = entry['subscriptions']['group']
+            for period in ('weekly', 'yearly'):
+                fields[f'subscriptions.{period}.productId'] = product_ids[period]
+                for field in ('name', 'description'):
+                    fields[f'subscriptions.{period}.{field}'] = entry['subscriptions'][period][field]
             write(store/f'reference/{code}/listing.txt','\n\n'.join(k+'\n'+v for k,v in fields.items() if v)+'\n')
         strings = translations(repo, code)
         for page in PAGES:
@@ -235,7 +242,7 @@ def build(app, site_only=False):
     if site_only:
         print(app, len(LANGS) * len(PAGES), 'pages, AppStore unchanged')
         return
-    write(store/'index.html', (HERE/'gallery.html').read_text().replace('__DATA__',
+    write(store/'index.html', (HERE/'gallery.html').read_text().replace('__PRODUCT_IDS__', json.dumps(product_ids).replace('<',r'\u003c')).replace('__DATA__',
           json.dumps(records,ensure_ascii=False).replace('<',r'\u003c')))
     save_release(store/'release.json',dict(appId=config['appId'],bundleId='com.zz.'+slug, platform='IOS',
           version=settings['MARKETING_VERSION'],firstRelease=True,suggestedPrimaryLocale='en-US',
@@ -244,7 +251,8 @@ def build(app, site_only=False):
           releaseType='MANUAL',supportEmail=config['supportEmail'],website=ORIGIN+'/'+slug,
           review=dict(contactEmail=config['supportEmail'],contactFirstName='',contactLastName='',
                       contactPhone='',demoAccountRequired=False),
-          subscriptions=dict(weekly='',yearly=''),devices=dict(iPhone=dict(width=1290,height=2796,group=''),
+          subscriptions=product_ids,
+          devices=dict(iPhone=dict(width=1290,height=2796,group=''),
                       iPad=dict(width=2048,height=2732,group='IPAD_13_PROFILE'))))
     print(app,len(records),'locales,',len(records)*4,'pages')
 

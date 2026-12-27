@@ -16,6 +16,7 @@ p{white-space:pre-wrap;overflow-wrap:anywhere}button{float:right}details img{max
 <main></main>
 <script>
 const records=__DATA__;
+const productIDs=__PRODUCT_IDS__;
 const $=s=>document.querySelector(s);
 for(const code of Object.keys(records))$('#language').add(new Option(code,code));
 $('#language').value='zh-Hans';
@@ -28,7 +29,9 @@ function show(){
  $('#search').src='creative/search/'+code+'.jpg';
  $('section').replaceChildren();$('main').replaceChildren();
  r.art.forEach(([name],i)=>{const a=document.createElement('a'),img=new Image();img.alt=name;img.src=a.href='screenshots/'+code+'/'+device+'/0'+(i+1)+'.jpg';a.append(img);$('section').append(a)});
- const fields={...r.appInfo,...r.version,termsUrl:r.termsUrl,'订阅草稿':JSON.stringify(r.subscriptions,null,2)};
+ const fields={...r.appInfo,...r.version,termsUrl:r.termsUrl,'订阅组':r.subscriptions.group,
+   '周订阅 Product ID':productIDs.weekly,'周订阅名称':r.subscriptions.weekly.name,'周订阅描述':r.subscriptions.weekly.description,
+   '年订阅 Product ID':productIDs.yearly,'年订阅名称':r.subscriptions.yearly.name,'年订阅描述':r.subscriptions.yearly.description};
  for(const [label,text] of Object.entries(fields)){
   if(!text)continue;
   const box=document.createElement('article'),b=document.createElement('button'),p=document.createElement('p');

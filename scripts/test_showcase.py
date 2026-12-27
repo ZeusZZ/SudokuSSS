@@ -15,6 +15,7 @@ class ProductWebsiteTest(unittest.TestCase):
                     features=[['title', 'body']] * 4, data='Data')
         entry = build.listing('DaySprout', 'en-US', site)
         entry['appInfo'].update(name='DaySprout - Countdown Widgets', subtitle='Birthday reminders')
+        entry['subscriptions']['weekly'].update(name='DaySprout Pro Weekly', description='All designs')
         entry['version'].update(description='Store description', keywords='travel,exam',
                                 promotionalText='Store promotion', whatsNew='Release notes')
         refreshed = build.listing('DaySprout', 'en-US', dict(site, intro='New intro'), entry)
